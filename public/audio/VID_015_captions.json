@@ -1,0 +1,338 @@
+[
+  {
+    "text": "Yapay",
+    "startMs": 280,
+    "endMs": 680,
+    "timestampMs": null,
+    "confidence": 0.9063
+  },
+  {
+    "text": "zeka",
+    "startMs": 680,
+    "endMs": 1060,
+    "timestampMs": null,
+    "confidence": 0.7756
+  },
+  {
+    "text": "ile",
+    "startMs": 1060,
+    "endMs": 1280,
+    "timestampMs": null,
+    "confidence": 0.64
+  },
+  {
+    "text": "sadece",
+    "startMs": 1280,
+    "endMs": 1720,
+    "timestampMs": null,
+    "confidence": 0.8836
+  },
+  {
+    "text": "3",
+    "startMs": 1720,
+    "endMs": 2240,
+    "timestampMs": null,
+    "confidence": 0.3993
+  },
+  {
+    "text": "saniyelik",
+    "startMs": 2240,
+    "endMs": 2860,
+    "timestampMs": null,
+    "confidence": 0.961
+  },
+  {
+    "text": "ses",
+    "startMs": 2860,
+    "endMs": 3020,
+    "timestampMs": null,
+    "confidence": 0.9881
+  },
+  {
+    "text": "kaydından",
+    "startMs": 3020,
+    "endMs": 3640,
+    "timestampMs": null,
+    "confidence": 0.997
+  },
+  {
+    "text": "annenin",
+    "startMs": 3960,
+    "endMs": 4340,
+    "timestampMs": null,
+    "confidence": 0.9249
+  },
+  {
+    "text": "veya",
+    "startMs": 4340,
+    "endMs": 4580,
+    "timestampMs": null,
+    "confidence": 0.9898
+  },
+  {
+    "text": "çocuğunun",
+    "startMs": 4580,
+    "endMs": 5200,
+    "timestampMs": null,
+    "confidence": 0.9693
+  },
+  {
+    "text": "sesini",
+    "startMs": 5200,
+    "endMs": 5620,
+    "timestampMs": null,
+    "confidence": 0.9937
+  },
+  {
+    "text": "birebir",
+    "startMs": 5620,
+    "endMs": 6100,
+    "timestampMs": null,
+    "confidence": 0.5579
+  },
+  {
+    "text": "kopyalayıp",
+    "startMs": 6100,
+    "endMs": 6820,
+    "timestampMs": null,
+    "confidence": 0.9772
+  },
+  {
+    "text": "acil",
+    "startMs": 6820,
+    "endMs": 7340,
+    "timestampMs": null,
+    "confidence": 0.67
+  },
+  {
+    "text": "para",
+    "startMs": 7340,
+    "endMs": 7520,
+    "timestampMs": null,
+    "confidence": 0.9882
+  },
+  {
+    "text": "isteyen",
+    "startMs": 7520,
+    "endMs": 8060,
+    "timestampMs": null,
+    "confidence": 0.9964
+  },
+  {
+    "text": "yeni",
+    "startMs": 8060,
+    "endMs": 8340,
+    "timestampMs": null,
+    "confidence": 0.9591
+  },
+  {
+    "text": "nesil",
+    "startMs": 8340,
+    "endMs": 8700,
+    "timestampMs": null,
+    "confidence": 0.9498
+  },
+  {
+    "text": "dolandırıcılar",
+    "startMs": 8700,
+    "endMs": 9400,
+    "timestampMs": null,
+    "confidence": 0.9826
+  },
+  {
+    "text": "yayıldı.",
+    "startMs": 9400,
+    "endMs": 9820,
+    "timestampMs": null,
+    "confidence": 0.8329
+  },
+  {
+    "text": "Panik",
+    "startMs": 10400,
+    "endMs": 10780,
+    "timestampMs": null,
+    "confidence": 0.8048
+  },
+  {
+    "text": "anında",
+    "startMs": 10780,
+    "endMs": 11160,
+    "timestampMs": null,
+    "confidence": 0.9489
+  },
+  {
+    "text": "tuzağa",
+    "startMs": 11160,
+    "endMs": 11540,
+    "timestampMs": null,
+    "confidence": 0.973
+  },
+  {
+    "text": "düşmemek",
+    "startMs": 11540,
+    "endMs": 12020,
+    "timestampMs": null,
+    "confidence": 0.9945
+  },
+  {
+    "text": "için",
+    "startMs": 12020,
+    "endMs": 12240,
+    "timestampMs": null,
+    "confidence": 0.9991
+  },
+  {
+    "text": "ailende",
+    "startMs": 12240,
+    "endMs": 13080,
+    "timestampMs": null,
+    "confidence": 0.579
+  },
+  {
+    "text": "kurman",
+    "startMs": 13080,
+    "endMs": 13400,
+    "timestampMs": null,
+    "confidence": 0.9785
+  },
+  {
+    "text": "gereken",
+    "startMs": 13400,
+    "endMs": 13860,
+    "timestampMs": null,
+    "confidence": 0.9982
+  },
+  {
+    "text": "10",
+    "startMs": 13860,
+    "endMs": 14220,
+    "timestampMs": null,
+    "confidence": 0.6213
+  },
+  {
+    "text": "saniyelik",
+    "startMs": 14220,
+    "endMs": 14860,
+    "timestampMs": null,
+    "confidence": 0.9815
+  },
+  {
+    "text": "tek",
+    "startMs": 14860,
+    "endMs": 15080,
+    "timestampMs": null,
+    "confidence": 0.985
+  },
+  {
+    "text": "bir",
+    "startMs": 15080,
+    "endMs": 15320,
+    "timestampMs": null,
+    "confidence": 0.913
+  },
+  {
+    "text": "güvenlik",
+    "startMs": 15320,
+    "endMs": 15740,
+    "timestampMs": null,
+    "confidence": 0.9965
+  },
+  {
+    "text": "protokolü",
+    "startMs": 15740,
+    "endMs": 16320,
+    "timestampMs": null,
+    "confidence": 0.8615
+  },
+  {
+    "text": "var.",
+    "startMs": 16320,
+    "endMs": 16420,
+    "timestampMs": null,
+    "confidence": 0.9986
+  },
+  {
+    "text": "Yorumlara",
+    "startMs": 17020,
+    "endMs": 17520,
+    "timestampMs": null,
+    "confidence": 0.9859
+  },
+  {
+    "text": "SES",
+    "startMs": 17520,
+    "endMs": 17820,
+    "timestampMs": null,
+    "confidence": 0.7987
+  },
+  {
+    "text": "yaz,",
+    "startMs": 17820,
+    "endMs": 18140,
+    "timestampMs": null,
+    "confidence": 0.9874
+  },
+  {
+    "text": "yapay",
+    "startMs": 18460,
+    "endMs": 18840,
+    "timestampMs": null,
+    "confidence": 0.794
+  },
+  {
+    "text": "zeka",
+    "startMs": 18840,
+    "endMs": 19160,
+    "timestampMs": null,
+    "confidence": 0.9396
+  },
+  {
+    "text": "dolandırıcılığına",
+    "startMs": 19160,
+    "endMs": 20000,
+    "timestampMs": null,
+    "confidence": 0.9862
+  },
+  {
+    "text": "karşı",
+    "startMs": 20000,
+    "endMs": 20280,
+    "timestampMs": null,
+    "confidence": 0.9978
+  },
+  {
+    "text": "aile",
+    "startMs": 20280,
+    "endMs": 20880,
+    "timestampMs": null,
+    "confidence": 0.904
+  },
+  {
+    "text": "koruma",
+    "startMs": 20880,
+    "endMs": 21240,
+    "timestampMs": null,
+    "confidence": 0.9629
+  },
+  {
+    "text": "rehberini",
+    "startMs": 21240,
+    "endMs": 21780,
+    "timestampMs": null,
+    "confidence": 0.9446
+  },
+  {
+    "text": "hemen",
+    "startMs": 21780,
+    "endMs": 22040,
+    "timestampMs": null,
+    "confidence": 0.9716
+  },
+  {
+    "text": "göndereyim.",
+    "startMs": 22040,
+    "endMs": 22640,
+    "timestampMs": null,
+    "confidence": 0.9811
+  }
+]
