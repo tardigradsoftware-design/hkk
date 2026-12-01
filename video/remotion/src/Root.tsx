@@ -20,6 +20,9 @@ import "@fontsource/unbounded/latin-800.css";
 import "@fontsource/unbounded/latin-ext-800.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
 import "@fontsource/jetbrains-mono/latin-700.css";
+import "@fontsource/playfair-display/latin-400.css";
+import "@fontsource/playfair-display/latin-400-italic.css";
+import "@fontsource/playfair-display/latin-700.css";
 import React from "react";
 import { Composition } from "remotion";
 import { DURATION, FPS } from "./data";
@@ -40,6 +43,7 @@ import { BaskaAI } from "./styles/S16-BaskaAI";
 import { S17Yuzen } from "./styles/S17-Yuzen";
 import { S18Akis } from "./styles/S18-Akis";
 import { S19Denge } from "./styles/S19-Denge";
+import { S20Kabuk } from "./styles/S20-Kabuk";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -175,6 +179,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="S19-Denge"
         component={S19Denge}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S20-Kabuk"
+        component={S20Kabuk}
         durationInFrames={DURATION}
         fps={FPS}
         width={1080}
