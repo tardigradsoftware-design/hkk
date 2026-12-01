@@ -105,3 +105,4 @@ Brief (kurallar sabit) → moodboard/asset sayfası (2 kopya + seçim) → asset
 - **Motor:** `video/remotion/src/hukuk-notu/` (plan + kelime zamanları → sahne). Zamanlama vosk(tr) kelime ölçümünden (`at` kelimesinin başı = sahne açılışı; senkron BİREBİR).
 - **Kurallar:** zemin beyaz · maskot YOK (`mascot:"yok"`) · güvenli bölge §3.8 · sarsıntı yok · vurgu tek renk (accent) · ses = ID'ye ait kisa mp3 + seçici gerçek ses efektleri.
 - **Pilot:** VID_002 ("Adına şirket açılıyor… e-Devlet kilidi") tamam; plan dosyası `src/hukuk-notu/plans/VID_002.ts`.
+- **KALICI DÜZELTME (2026-12-01):** anlatım **GERÇEK ANİMASYON** ile olur — repliğin olayı nesne animasyonlarıyla oynanır (sızan veri parçacıkları, yığılan borç kağıtları, kapıya uçan haciz zarfı, açılan kilit, kalkandan seken ok…). Statik kart/tipografi YETMEZ. Estetik = örnek video: krem zemin · koyu çizgi illüstrasyon · kırmızı tek vurgu · doodle hareket çizgileri. Etiket/pill'ler güvenli bölge içinde, çakışma/taşma YOK.
