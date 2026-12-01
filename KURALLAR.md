@@ -1,0 +1,53 @@
+# KURALLAR — Kullanıcı Talimatları (DEĞİŞMEZ)
+
+> Bu dosya kullanıcının açık talimatlarını tutar. Yeni kural geldiğinde buraya eklenir.
+> Asla unutulmaz, asla esnetilmez. Son güncelleme: 2026-12-01
+
+## 1. İletişim
+- **HER ZAMAN kısa ve öz cevap ver. Asla uzun cevap verme.** (kalıcı)
+- **Seçim menüsü (ask_user) KULLANMA** — seçenekleri yazı olarak listele ("seçim yaptırma yazı olarak yaz").
+- Kullanıcı şikâyet ettiğinde **hemen düzeltmeye çalışma — önce konuşalım**, tartış/teyit al, sonra uygula.
+
+## 2. Görsel / Video Kuralları
+- **Zemin HER ZAMAN beyaz olacak** ("bunu unutma öncelikle") — öncelikli kalıcı kural.
+- **Ekranda 1 saniyeden uzun hareketsizlik olmasın**; yüksek hareket temposu (0.5–1.5 sn'de olay).
+- **Sert darbeler, vurgular, sarsılmalar İSTENİYOR**: shake, partikül, glow, shockwave, motion blur, glitch.
+- **Testler bitene kadar TÜM videolar en düşük kalitede render**: `--scale 0.5 --crf 30`.
+- **Motion işinde MUTLAKA kurulu skill'leri kullan**; kafadan iş yapma.
+- Örnek prompt'tan **yalnız işe yarayan kuralları al**; kullanıcının dediklerinin dışına çıkma. ("Paraları uçuşacak" ÖRNEKTİ — abartma.)
+- **Ses senkronu birebir** (Whisper word timing); video verisi değiştirilmez, metin uydurulmaz.
+
+## 3. GÖRSEL TARZIMIZ (karar: 2026-12-01 — flat vektör + doğal renkler)
+- **Flat vektör illüstrasyon**: kontur yok, gradyan yok, iki tonlu düz gölge.
+- **Nesneler doğal/gerçekçi renklerinde**: bulut beyaz/mavi, para altın, çelik gri, çatı terracotta…
+  - "Tek tema rengi uğruna nesneyi boyama" YASAK (bulut kahve olmaz).
+- **Düşük doygunluk, ciddî duruş** — jelibon renk yok.
+- **Marka rengi (lacivert #1d4e89 / kırmızı #e63946 / mürekkep #22222a / krem #f4efe2)** yalnız:
+  tipografi, anahtar kelime, rakam, buton, grafik, çerçeve.
+- "senaryo" = TTS düz metni (Türkçe konuşma); video stili kelimeye göre görsel/ikon; hukuk teması; çarpıcı hook/CTA.
+
+## 4. Asset Üretim Hattı (onaylı yöntem)
+1. İhtiyaç duyulan görselleri **tek sayfada en 6'şar asset** üret (temiz 3×2 grid, izole, beyaz zemin).
+2. **2 kopya üret** → kontrol et → doğru olanı/beğenileni seç (gerekirse A/B yan yana karşılaştır).
+3. Hücreleri kes + **arka planı sil** (Pillow bbox + white-key; ffmpeg colorkey) → `public/banka/`.
+4. Kritik tekil görsel (logo vb.) tek başına üretilir (sheet'te taşma riski).
+5. Beğenilmeyen şey düzeltmek yerine yeniden üretilir; ufak detaylar önemsiz.
+
+## 5. Stil Üretim Hattı (seri için)
+Brief (kurallar sabit) → moodboard/asset sayfası (2 kopya + seçim) → asset bankası → stil kartı → ortak motor (kamera/ses sabit, stil = görsel katman) → kelime→görsel eşleme → düşük kalite render + kare QA → onay.
+
+## 6. REDDEDİLENLER (tekrar ÖNERME / üretme)
+- Gazete teması (v1/v2 video teması), dinamik v1 amatör efekt yığını, S1-Pro, S2-Showreel.
+- **Renkli emoji yığını + uçan para bombardımanı** ("çizgifilm gibi", "jelibon gibi").
+- 3 stil fikri: **PUNCH CUT / NOİR NEON / 3D ÇARPIŞMA**.
+- (Not: S9-Collage'deki emoji rozetleri + kolaj = kullanıcının özel isteğiydi; v3 çizgi-ikon kuralını iptal etmez.)
+
+## 7. İkon Kuralı (v3 — videolarda kelime ikonları)
+- Tek renk **çizgi (line) SVG ikon**; renkli emoji kesinlikle yok.
+- **Az ve vurucu** (yalnız anahtar kelimeler); uçan para tek vurgu anında kısa ve az; ciddî duruş.
+
+## 8. Terminoloji / Teknik
+- "senaryo" = TTS düz metni. Video = 1080×1920 dikey, ~25 sn, ses dosyası `ses.mp3`.
+- Stil üretim arka planı: ffmpeg (key/crop/overlay), Pillow venv (bbox/kırpma), Remotion (motor), generate_image (AI görsel).
+- Drive'a yükleme: connector `upload_file` + `make_public` (role:"reader").
+- Yeni stil/video denemeleri: en düşük kalite test → kullanıcı onayı → final kalite.
