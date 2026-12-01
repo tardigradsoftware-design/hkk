@@ -28,6 +28,14 @@
   tipografi, anahtar kelime, rakam, buton, grafik, çerçeve.
 - "senaryo" = TTS düz metni (Türkçe konuşma); video stili kelimeye göre görsel/ikon; hukuk teması; çarpıcı hook/CTA.
 
+## 3.5 VİDEO DÜZENİ (kalıcı tasarım sistemi — "Robot Tu düzeni")
+- **Zemin:** beyaz kâğıt #FFFFFF + çok hafif nokta deseni. **Kartlar:** beyaz, 7px siyah kontur (#0E0E10), 30px köşe; gölge bulanık DEĞİL — 14px sağ alta düz siyah kaydırma.
+- **Renk:** ana vurgu turuncu #FF4D2E — **bir sahnede tek bir şey turuncu**; ikincil etiket sarı #FCC033 (yazısı siyah); gri #8B8E95 yalnız ikincil bilgi.
+- **Yazı:** başlık/etiket **Unbounded 900**, sıkı harf aralığı; kod/dosya adı **JetBrains Mono**; **altyazı ekranın alt-ortasında, iki kelime iki kelime**, konuşulan kelime vurgulu.
+- **Hareket:** kartlar yaylı (spring) girer — düz kayma YOK; önemli kelimede **damga gibi düşen etiket** + hafif ekran sarsıntısı; sahne geçişi **içe dalış (zoom + bulanıklık, 7 kare)**; ekranda **2 sn'den uzun hareketsiz** şey kalmaz.
+- **Karakter:** **Robot Tu** sağ altta: gövde yok, sadece kafa + havada süzülen eller; konuşurken ağzı sese göre açılır-kapanır; her sahnede poz değiştirir.
+- **Ses:** seslendirmeye kesim/boşluk EKLENMEZ; müzik yatağı konuşmanın altında sürekli, hiç susmaz; efekt sesleri konuşmadan **en az 12 dB kısık**.
+
 ## 4. Asset Üretim Hattı (onaylı yöntem)
 1. İhtiyaç duyulan görselleri **tek sayfada en 6'şar asset** üret (temiz 3×2 grid, izole, beyaz zemin).
 2. **2 kopya üret** → kontrol et → doğru olanı/beğenileni seç (gerekirse A/B yan yana karşılaştır).

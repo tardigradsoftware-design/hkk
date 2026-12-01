@@ -28,6 +28,7 @@ import { CinematicBoard } from "./styles/CinematicBoard";
 import { Collage } from "./styles/Collage";
 import { FlatVector } from "./styles/FlatVector";
 import { UndrawV1 } from "./styles/UndrawV1";
+import { KartRobot } from "./styles/KartRobot";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -99,6 +100,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="S11-Undraw"
         component={UndrawV1}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S12-KartRobot"
+        component={KartRobot}
         durationInFrames={DURATION}
         fps={FPS}
         width={1080}
