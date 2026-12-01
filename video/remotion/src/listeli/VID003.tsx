@@ -5,10 +5,12 @@
 // zemin · kartlar 7px kontur, 30px köşe, 14px DÜZ siyah gölge · Unbounded 900
 // (başlık/etiket) + JetBrains Mono (dosya adları) · altyazı alt-orta, 2 kelime, söylenen
 // vurgulu · yaylı giriş · damga düşüşü + hafif ekran sarsıntısı · sahne geçişi içe dalış
-// (zoom+bulanıklık, 7 kare) · 2 sn'den uzun hareketsizlik YOK. Maskot şeridi boş (asset sonra).
+// (zoom+bulanıklık, 7 kare) · 2 sn'den uzun hareketsizlik YOK. Maskot Kalem (src/maskot
+// paketi, değişmeden) alt şeritte y1700+ — sahneye göre jest, ağız senkronu, bitişte el sallar.
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, Audio, staticFile, interpolate, Easing } from 'remotion';
 import { VID003_WORDS } from './vid003-words';
+import { Host, type TimedCue, type Word } from '../maskot/actor';
 
 const INK = '#141414';
 const RED = '#E8442E';
@@ -642,6 +644,29 @@ const S6: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   );
 };
 
+// ——— maskot şeridi: Kalem (src/maskot paketi, DEĞİŞMEDEN) — alt şerit y1700+ ———
+// Jestler söylenene göre: şaşkınlık → onay → uyarı → adım → kutlama → yorum → el sallama
+const M_CUES: TimedCue[] = [
+  { sec: 0, g: 'shrug', e: 'saskin', place: 'corner', flip: false },
+  { sec: 4.74, g: 'thumbs', e: 'mutlu', place: 'corner', flip: false },
+  { sec: 7.23, g: 'stop', e: 'ciddi', place: 'corner', flip: false },
+  { sec: 9.6, g: 'explain', e: 'normal', place: 'corner', flip: false },
+  { sec: 13.86, g: 'celebrate', e: 'mutlu', place: 'corner', flip: false },
+  { sec: 16.56, g: 'pointDown', e: 'mutlu', place: 'corner', flip: false },
+  { sec: 21.5, g: 'wave', e: 'mutlu', place: 'corner', flip: false },
+];
+const M_WORDS: Word[] = VID003_WORDS.map((w) => ({ text: w.w, start: w.s, end: w.e }));
+// Host 1920×1080 için konumlanır; scale(0.54) + kaydırma ile 'corner' (1640,640,260)
+// portrede (100, 1698) noktasına, 140px genişliğe oturur.
+const MascotStrip: React.FC<{ frame: number }> = ({ frame }) => (
+  <div style={{
+    position: 'absolute', left: -786, top: 1352, width: 1920, height: 1080,
+    transform: 'scale(0.54)', transformOrigin: '0 0', pointerEvents: 'none',
+  }}>
+    <Host cues={M_CUES} now={frame / FPS} words={M_WORDS} tick={frame} brand="arc" />
+  </div>
+);
+
 // ——— ana: nokta desenli beyaz kâğıt + hafif sarsıntı ———
 export const VID003Listeli: React.FC = () => {
   const frame = useCurrentFrame();
@@ -670,6 +695,7 @@ export const VID003Listeli: React.FC = () => {
           {active === 3 && <S4 rel={rel} frame={frame} />}
           {active === 4 && <S5 rel={rel} frame={frame} />}
           {active === 5 && <S6 rel={rel} frame={frame} />}
+          <MascotStrip frame={frame} />
         </AbsoluteFill>
         <Karaoke frame={frame} />
       </AbsoluteFill>
