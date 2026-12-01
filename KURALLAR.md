@@ -120,8 +120,8 @@ Klasör `1xA1WWqM73-6uP_JIcl240H_dM-r2ejRo` içindeki 2 video (720×1280, 30fps,
 - **Motor:** bu sistem `listeli/` motoru olarak kurulacak; her video kendi planıyla (ID, N madde, hero türleri, CTA kelimesi). TTS metni + ses yine `kisa_tts1.xlsx` / `kisa sesler` ID eşleşmesinden; kelime senkronu birebir (vosk).
 
 ### §11.1 Kesin Görsel Spec (2026-12-02, kullanıcı)
-- **Zemin:** beyaz kâğıt #FFFFFF + çok hafif nokta deseni. **Kart:** beyaz, 7px siyah kontur #0E0E10, 30px köşe, **14px sağ alta DÜZ siyah gölge** (bulanık YOK).
-- **Renk:** ana vurgu turuncu **#FF4D2E — sahnede TEK bir şey turuncu**; ikincil etiket sarı **#FCC033** (yazısı siyah); gri **#8B8E95** yalnız ikincil bilgi.
+- **Zemin:** beyaz kâğıt #FFFFFF + çok hafif nokta deseni. **Kart:** beyaz, 7px siyah kontur #141414, 30px köşe, **14px sağ alta DÜZ siyah gölge** (bulanık YOK).
+- **Renk = BİZİM PALET (2026-12-02 düzeltmesi; prompt'taki turuncu #FF4D2E/sarı #FCC033/gri #8B8E95 YANLIŞTI):** ana vurgu **kırmızı #E8442E** (vurgu kelime, CTA, kesim/X/uyarı/cüzdan), etiket/kutu **sarı #FFD84D** (siyah yazı), destek **mavi #2D6BFF + yeşil #22B14C** (adım rozeti/onay), ikincil gri **#8A857A / #C6C2B8**; kontur-siyah **#141414**.
 - **Yazı:** başlık+etiketler **Unbounded 900** (sıkı harf aralığı); kod/dosya adları **JetBrains Mono**; altyazı alt-orta, iki kelime iki kelime, söylenen kelime vurgulu.
 - **Hareket:** kartlar yaylı girer (düz kayma YOK); önemli kelimede **damga gibi düşen sarı etiket + hafif ekran sarsıntısı**; sahne geçişi **içe dalış (zoom+bulanıklık, 7 kare)**; ekranda **2 sn'den uzun hareketsiz şey kalmaz**.
 - Pilot: VID_003 v5 (`src/listeli/VID003.tsx`) bu spec'le yapıldı.

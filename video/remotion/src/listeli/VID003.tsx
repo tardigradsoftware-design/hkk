@@ -1,17 +1,22 @@
-// VID003.tsx (v5) — KESİN SPEC: beyaz nokta desenli kâğıt zemin · kartlar 7px #0E0E10 kontur,
-// 30px köşe, 14px DÜZ siyah gölge · tek turuncu #FF4D2E (sahne başına 1) · sarı etiket #FCC033
-// (siyah yazı) · gri #8B8E95 yalnız ikincil · Unbounded 900 (başlık/etiket) + JetBrains Mono
-// (dosya adları) · altyazı alt-orta, 2 kelime, söylenen vurgulu · yaylı giriş · damga düşüşü +
-// hafif ekran sarsıntısı · sahne geçişi içe dalış (zoom+bulanıklık, 7 kare) · 2 sn'den uzun
-// hareketsizlik YOK. Maskot şeridi boş (asset sonra).
+// VID003.tsx (v6) — v5 tipografi/hareket spec'i + BİZİM RENKLER (2026-12-02 düzeltmesi):
+// kırmızı #E8442E ana vurgu (vurgu kelime, CTA, kesim/X/uyarı/cüzdan), sarı #FFD84D
+// kutu/etiket (siyah yazı), mavi #2D6BFF + yeşil #22B14C destek (adım/rozet/onay),
+// gri #8A857A / #C6C2B8 yalnız ikincil, kontur-siyah #141414 · beyaz nokta desenli kâğıt
+// zemin · kartlar 7px kontur, 30px köşe, 14px DÜZ siyah gölge · Unbounded 900
+// (başlık/etiket) + JetBrains Mono (dosya adları) · altyazı alt-orta, 2 kelime, söylenen
+// vurgulu · yaylı giriş · damga düşüşü + hafif ekran sarsıntısı · sahne geçişi içe dalış
+// (zoom+bulanıklık, 7 kare) · 2 sn'den uzun hareketsizlik YOK. Maskot şeridi boş (asset sonra).
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, Audio, staticFile, interpolate, Easing } from 'remotion';
 import { VID003_WORDS } from './vid003-words';
 
-const INK = '#0E0E10';
-const ORANGE = '#FF4D2E';
-const YEL = '#FCC033';
-const GRAY = '#8B8E95';
+const INK = '#141414';
+const RED = '#E8442E';
+const BLU = '#2D6BFF';
+const GRN = '#22B14C';
+const YEL = '#FFD84D';
+const GRAY = '#8A857A';
+const LGRAY = '#C6C2B8';
 const PAPER = '#FFFFFF';
 const UNB = '"Unbounded", sans-serif';
 const MONO = '"JetBrains Mono", monospace';
@@ -53,10 +58,10 @@ const Karaoke: React.FC<{ frame: number }> = ({ frame }) => {
             <span key={i} style={{
               fontFamily: UNB, fontWeight: 800, fontSize: 42, lineHeight: 1.2, letterSpacing: '-0.02em',
               color: active ? '#FFF' : GRAY,
-              background: active ? ORANGE : 'transparent',
+              background: active ? RED : 'transparent',
               padding: active ? '8px 22px' : '8px 4px', borderRadius: 14,
               transform: active ? 'scale(1.06) rotate(-1deg)' : 'none',
-              boxShadow: active ? '6px 8px 0 rgba(14,14,16,0.25)' : 'none',
+              boxShadow: active ? '6px 8px 0 rgba(20,20,20,0.25)' : 'none',
             }}>{w.w}</span>
           );
         })}
@@ -80,7 +85,7 @@ const StampLabel: React.FC<{ text: string; x: number; y: number; at: number; fra
       <div style={{
         fontFamily: UNB, fontWeight: 900, fontSize: size, color: INK, background: YEL,
         border: `5px solid ${INK}`, borderRadius: 14, padding: '12px 26px',
-        boxShadow: '8px 8px 0 #0E0E10', whiteSpace: 'nowrap', letterSpacing: '-0.02em',
+        boxShadow: '8px 8px 0 #141414', whiteSpace: 'nowrap', letterSpacing: '-0.02em',
         marginTop: bob,
       }}>{text}</div>
     </div>
@@ -97,7 +102,7 @@ const Card: React.FC<{ x: number; y: number; w: number; h: number; rel: number; 
     <div style={{
       position: 'absolute', left: x, top: y, width: w, height: h,
       background: PAPER, border: `7px solid ${INK}`, borderRadius: 30,
-      boxShadow: '14px 14px 0 #0E0E10',
+      boxShadow: '14px 14px 0 #141414',
       transform: `translateY(${bob}px) rotate(${rot}deg) scale(${0.8 + pop * 0.2})`, opacity: pop > 0.02 ? 1 : 0,
       overflow: 'hidden',
     }}>{children}</div>
@@ -114,7 +119,7 @@ const Chip: React.FC<{ x: number; y: number; text: string; rel: number; accent?:
       position: 'absolute', left: x, top: y + bob, transform: `rotate(${rot}deg) scale(${0.7 + pop * 0.3})`, opacity: pop > 0.02 ? 1 : 0,
       fontFamily: UNB, fontWeight: 900, fontSize: 28, color: INK, letterSpacing: '-0.02em',
       background: accent ? YEL : PAPER, border: `5px solid ${INK}`, padding: '12px 28px', borderRadius: 999,
-      boxShadow: '6px 6px 0 #0E0E10', whiteSpace: 'nowrap',
+      boxShadow: '6px 6px 0 #141414', whiteSpace: 'nowrap',
     }}>{text}</div>
   );
 };
@@ -127,7 +132,7 @@ const FileChip: React.FC<{ x: number; y: number; name: string; rel: number }> = 
       position: 'absolute', left: x, top: y, opacity: p, transform: `translateY(${(1 - p) * 14}px)`,
       fontFamily: MONO, fontWeight: 500, fontSize: 26, color: GRAY,
       background: PAPER, border: `4px solid ${INK}`, borderRadius: 12, padding: '8px 18px',
-      boxShadow: '5px 5px 0 #0E0E10',
+      boxShadow: '5px 5px 0 #141414',
     }}>{name}</div>
   );
 };
@@ -168,7 +173,7 @@ const Dive: React.FC<{ rel: number; children: React.ReactNode }> = ({ rel, child
   );
 };
 
-// ——— S1: kesilen poliçe (turuncu: kesim çizgisi+ kıvılcım) ———
+// ——— S1: kesilen poliçe (kırmızı: kesim çizgisi+ kıvılcım) ———
 const S1: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   const cut = Easing.out(Easing.cubic)(clampI(rel, Math.round((E.kes - S[0]) * FPS), Math.round((E.kes - S[0]) * FPS) + 8));
   return (
@@ -195,8 +200,8 @@ const S1: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
               </g>
             );
           })}
-          {/* turuncu kesim çizgisi — sahnenin TEK turuncusu */}
-          <line x1={508} y1={130} x2={508} y2={330} stroke={ORANGE} strokeWidth={9} strokeDasharray="16 14"
+          {/* kırmızı kesim çizgisi — sahnenin TEK kırmızısu */}
+          <line x1={508} y1={130} x2={508} y2={330} stroke={RED} strokeWidth={9} strokeDasharray="16 14"
             strokeDashoffset={(1 - p01(rel / 18)) * 220} opacity={1 - cut * 0.65} />
           <g transform={`translate(${330 + cut * 210}, ${150 - cut * 40 + Math.sin(frame / 20) * 4}) rotate(${-8 + cut * 26 + Math.sin(frame / 26) * 1.5})`}>
             <path d="M0 0 h190 l-20 44 20 44 h-190 z" fill={PAPER} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
@@ -218,7 +223,7 @@ const S1: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
             const sp = clampI(rel, Math.round((E.kes - S[0]) * FPS) + 4 + i * 3, Math.round((E.kes - S[0]) * FPS) + 16 + i * 3);
             return (
               <g key={i} opacity={1 - sp}>
-                <line x1={508} y1={130 + i * 100} x2={545 + sp * 40} y2={100 + i * 100 - sp * 30} stroke={ORANGE} strokeWidth={9} strokeLinecap="round" />
+                <line x1={508} y1={130 + i * 100} x2={545 + sp * 40} y2={100 + i * 100 - sp * 30} stroke={RED} strokeWidth={9} strokeLinecap="round" />
               </g>
             );
           })}
@@ -232,7 +237,7 @@ const S1: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   );
 };
 
-// ——— S2: kopan zincir + harf punch (turuncu: ZORUNLU DEĞİL.) ———
+// ——— S2: kopan zincir + harf punch (kırmızı: ZORUNLU DEĞİL.) ———
 const S2: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   const snapT = Math.round((E.snap - S[1]) * FPS);
   const snap = Easing.out(Easing.cubic)(clampI(rel, snapT, snapT + 12));
@@ -247,7 +252,7 @@ const S2: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
           }}>
             aslında <Mark rel={rel - 4}>yasal olarak</Mark>
           </div>
-          <PunchText text="ZORUNLU DEĞİL." rel={rel} size={62} color={ORANGE} start={7} />
+          <PunchText text="ZORUNLU DEĞİL." rel={rel} size={62} color={RED} start={7} />
           <svg width={780} height={70} style={{ display: 'block', marginTop: 8 }}>
             {[0, 1, 2, 3, 4].map((i) => {
               const p = p01((rel - 26 - i * 3) / 10);
@@ -284,7 +289,7 @@ const S2: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
       <Card x={300} y={1130} w={460} h={140} rel={rel} delay={14} rot={1.6}>
         <div style={{ padding: '18px 32px', fontFamily: UNB, fontWeight: 900, fontSize: 34, color: INK, display: 'flex', alignItems: 'center', gap: 20, letterSpacing: '-0.02em' }}>
           <svg width={62} height={62} viewBox="0 0 24 24">
-            <circle cx={12} cy={12} r={11} fill={YEL} stroke={INK} strokeWidth={1.6} />
+            <circle cx={12} cy={12} r={11} fill={GRN} stroke={INK} strokeWidth={1.6} />
             <path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke={INK} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round"
               strokeDasharray={30} strokeDashoffset={30 * (1 - p01((rel - 18) / 12))} />
           </svg>
@@ -297,7 +302,7 @@ const S2: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   );
 };
 
-// ——— S3: yazılan balon + turuncu X + damga ———
+// ——— S3: yazılan balon + kırmızı X + damga ———
 const S3: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   const stampT = Math.round((E.xstamp - S[2]) * FPS);
   const stamp = spring({ frame: rel - stampT, fps: FPS, config: { damping: 9, mass: 0.8 }, durationInFrames: 16 });
@@ -324,10 +329,10 @@ const S3: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
                 {'MECBURİ'.slice(0, typed)}{typed < 7 && frame % 14 < 7 ? '|' : ''}
               </text>
             </g>
-            {/* tek turuncu: X */}
+            {/* tek kırmızı: X */}
             <g transform={`translate(430, 40) rotate(${-18 + stamp * 10}) scale(${0.4 + stamp * 0.7})`} opacity={stamp > 0.02 ? 1 : 0}>
-              <line x1={0} y1={0} x2={190} y2={190} stroke={ORANGE} strokeWidth={34} strokeLinecap="round" />
-              <line x1={190} y1={0} x2={0} y2={190} stroke={ORANGE} strokeWidth={34} strokeLinecap="round" />
+              <line x1={0} y1={0} x2={190} y2={190} stroke={RED} strokeWidth={34} strokeLinecap="round" />
+              <line x1={190} y1={0} x2={0} y2={190} stroke={RED} strokeWidth={34} strokeLinecap="round" />
             </g>
             {[0, 1].map((i) => {
               const ring = clampI(rel, stampT + i * 4, stampT + 22 + i * 4);
@@ -347,7 +352,7 @@ const S3: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   );
 };
 
-// ——— S4: 3 adım (tek turuncu: ilerleme çizgisi) ———
+// ——— S4: 3 adım (tek kırmızı: ilerleme çizgisi) ———
 const S4: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   const strike = clampI(rel, Math.round((E.strike - S[3]) * FPS), Math.round((E.strike - S[3]) * FPS) + 10);
   const rows = [
@@ -364,11 +369,11 @@ const S4: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
             <div key={i} style={{
               display: 'flex', alignItems: 'center', gap: 30, marginBottom: 30,
               background: PAPER, border: `7px solid ${INK}`, borderRadius: 30, padding: '26px 32px',
-              boxShadow: '14px 14px 0 #0E0E10', opacity: p, width: 880,
+              boxShadow: '14px 14px 0 #141414', opacity: p, width: 880,
               transform: `rotate(${i % 2 ? 0.8 : -0.8}deg) scale(${0.85 + p * 0.15})`,
             }}>
               <div style={{
-                width: 92, height: 92, borderRadius: 22, background: YEL, color: INK,
+                width: 92, height: 92, borderRadius: 22, background: [RED, BLU, GRN][i], color: '#FFF',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontFamily: UNB, fontWeight: 900, fontSize: 46, border: `6px solid ${INK}`, flexShrink: 0,
                 transform: `rotate(${(i % 2 ? 3 : -3) + Math.sin((frame + i * 20) / 20) * 1.5}deg)`,
@@ -384,7 +389,7 @@ const S4: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
               <div style={{ flex: 1, position: 'relative' }}>
                 <div style={{ fontFamily: UNB, fontWeight: 900, fontSize: 40, color: INK, position: 'relative', width: 'fit-content', letterSpacing: '-0.02em' }}>
                   {r.label}
-                  {i === 1 && <div style={{ position: 'absolute', left: 0, top: '52%', height: 10, background: INK, borderRadius: 5, width: strike * 330 }} />}
+                  {i === 1 && <div style={{ position: 'absolute', left: 0, top: '52%', height: 10, background: RED, borderRadius: 5, width: strike * 330 }} />}
                 </div>
                 <div style={{ fontFamily: MONO, fontWeight: 500, fontSize: 26, color: GRAY, marginTop: 6 }}>{r.sub}</div>
               </div>
@@ -392,8 +397,8 @@ const S4: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
           );
         })}
         <svg style={{ position: 'absolute', left: 18, top: 0 }} width={20} height={620}>
-          <line x1={10} y1={60} x2={10} y2={560} stroke="#D9D9D9" strokeWidth={6} strokeDasharray="12 12" />
-          <line x1={10} y1={60} x2={10} y2={60 + p01(rel / 60) * 500} stroke={ORANGE} strokeWidth={6} />
+          <line x1={10} y1={60} x2={10} y2={560} stroke="#C6C2B8" strokeWidth={6} strokeDasharray="12 12" />
+          <line x1={10} y1={60} x2={10} y2={60 + p01(rel / 60) * 500} stroke={RED} strokeWidth={6} />
         </svg>
       </div>
       <StampLabel text="İPTAL ✓" x={600} y={1080} at={Math.round((E.iptal - S[3]) * FPS)} frame={rel} rot={-12} />
@@ -404,7 +409,7 @@ const S4: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   );
 };
 
-// ——— S5: cüzdana akan paralar (çıpa) — tek turuncu: cüzdan ———
+// ——— S5: cüzdana akan paralar (çıpa) — tek kırmızı: cüzdan ———
 const S5: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   const coin = (i: number) => {
     const p = ((frame * 0.02 + i / 10) % 1);
@@ -424,10 +429,10 @@ const S5: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
             <div>paranı</div>
             <div><Mark rel={rel - 3}>kuruşu kuruşuna</Mark></div>
           </div>
-          <PunchText text="GERİ ALIRSIN." rel={rel} size={62} color={INK} start={5} />
+          <PunchText text="GERİ ALIRSIN." rel={rel} size={62} color={RED} start={5} />
         </div>
         <svg style={{ position: 'absolute', left: 0, top: 0 }} width={900} height={840}>
-          <path d="M110 700 Q 320 430 540 600" fill="none" stroke="#D9D9D9" strokeWidth={10} strokeDasharray="18 16"
+          <path d="M110 700 Q 320 430 540 600" fill="none" stroke="#C6C2B8" strokeWidth={10} strokeDasharray="18 16"
             strokeDashoffset={(1 - p01(rel / 20)) * 700} />
         </svg>
         {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => {
@@ -449,8 +454,8 @@ const S5: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
             <g transform={`rotate(${Math.sin(frame / 9) * 3} 72 70)`}>
               <path d="M72 70 a82 46 0 0 1 236 0" fill="none" stroke={INK} strokeWidth={11} />
             </g>
-            {/* tek turuncu: cüzdan */}
-            <rect x={34} y={70} width={312} height={190} rx={28} fill={ORANGE} stroke={INK} strokeWidth={11} />
+            {/* tek kırmızı: cüzdan */}
+            <rect x={34} y={70} width={312} height={190} rx={28} fill={RED} stroke={INK} strokeWidth={11} />
             <path d="M34 104 h312" stroke={INK} strokeWidth={10} />
             <rect x={238} y={140} width={130} height={76} rx={18} fill={PAPER} stroke={INK} strokeWidth={10} />
             <circle cx={300} cy={178} r={14} fill={INK} />
@@ -474,7 +479,7 @@ const S5: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   );
 };
 
-// ——— S6: CTA — tek turuncu: final pil ———
+// ——— S6: CTA — tek kırmızı: final pil ———
 const S6: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   const typed = Math.max(0, Math.min(7, Math.round(clampI(frame, Math.round(E.yaz * FPS), Math.round(E.yaz * FPS) + 16) * 7)));
   const send = spring({ frame: frame - Math.round(E.gonder * FPS), fps: FPS, config: { damping: 9 }, durationInFrames: 18 });
@@ -485,7 +490,7 @@ const S6: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
         <div style={{
           marginTop: 26, background: PAPER, border: `7px solid ${INK}`, borderRadius: 30,
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '26px 34px',
-          width: 880, boxShadow: '14px 14px 0 #0E0E10',
+          width: 880, boxShadow: '14px 14px 0 #141414',
           opacity: p01((rel - 5) / 10), transform: `translateY(${(1 - p01((rel - 5) / 10)) * 30}px) rotate(${-0.8 + Math.sin(frame / 22) * 0.3}deg)`,
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 26 }}>
@@ -495,10 +500,10 @@ const S6: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
             </div>
           </div>
           <div style={{
-            width: 110, height: 110, borderRadius: '50%', background: INK, border: `6px solid ${INK}`,
+            width: 110, height: 110, borderRadius: '50%', background: RED, border: `6px solid ${INK}`,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             transform: `scale(${0.4 + send * 0.7 + Math.sin(frame / 8) * (send > 0.9 ? 0.03 : 0)})`,
-            boxShadow: '8px 8px 0 rgba(14,14,16,0.2)',
+            boxShadow: '8px 8px 0 rgba(20,20,20,0.2)',
           }}>
             <svg width={52} height={52} viewBox="0 0 24 24" fill="none" stroke="#FFF" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round"><path d="M22 2 11 13" /><path d="M22 2 15 22 11 13 2 9 22 2z" /></svg>
           </div>
@@ -512,7 +517,7 @@ const S6: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
               opacity: p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0,
             }}>
               <svg width={54} height={54} viewBox="0 0 24 24">
-                <path d="M12 21s-7.5-4.9-10-9.3C.5 8 2.5 4.5 6 4.5c2 0 3.4 1.2 4 2.2.6-1 2-2.2 4-2.2 3.5 0 5.5 3.5 4 7.2C19.5 16.1 12 21 12 21z" fill={i % 2 ? YEL : PAPER} stroke={INK} strokeWidth={1.6} />
+                <path d="M12 21s-7.5-4.9-10-9.3C.5 8 2.5 4.5 6 4.5c2 0 3.4 1.2 4 2.2.6-1 2-2.2 4-2.2 3.5 0 5.5 3.5 4 7.2C19.5 16.1 12 21 12 21z" fill={i % 2 ? RED : YEL} stroke={INK} strokeWidth={1.6} />
               </svg>
             </div>
           );
@@ -534,15 +539,15 @@ const S6: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
       <svg style={{ position: 'absolute', left: 600, top: 380, opacity: fly * (1 - fly) * 4 }} width={520} height={520}>
         <path d={`M80 480 Q 180 ${480 - fly * 320} 420 40`} fill="none" stroke={INK} strokeWidth={8} strokeDasharray="10 26" strokeLinecap="round" />
       </svg>
-      {/* tek turuncu: final pil */}
+      {/* tek kırmızı: final pil */}
       <div style={{
         position: 'absolute', left: 110, top: 1010,
         transform: `rotate(-1.6deg) scale(${0.8 + p01((rel - 28) / 10) * 0.2}, ${0.8 + p01((rel - 28) / 10) * 0.2 + Math.max(0, 0.06 - Math.abs(rel - 40) * 0.004)})`,
         opacity: p01((rel - 28) / 10),
       }}>
         <div style={{
-          fontFamily: UNB, fontWeight: 900, fontSize: 42, color: '#FFF', background: ORANGE,
-          border: `6px solid ${INK}`, padding: '20px 36px', borderRadius: 22, boxShadow: '12px 12px 0 #0E0E10', whiteSpace: 'nowrap',
+          fontFamily: UNB, fontWeight: 900, fontSize: 42, color: '#FFF', background: RED,
+          border: `6px solid ${INK}`, padding: '20px 36px', borderRadius: 22, boxShadow: '12px 12px 0 #141414', whiteSpace: 'nowrap',
           letterSpacing: '-0.02em',
         }}>YORUMA “SİGORTA” YAZ</div>
       </div>
@@ -583,7 +588,7 @@ export const VID003Listeli: React.FC = () => {
       <Audio src={staticFile('vid003-ses.mp3')} />
       <AbsoluteFill style={{
         backgroundColor: PAPER,
-        backgroundImage: 'radial-gradient(circle, rgba(14,14,16,0.08) 1.6px, transparent 1.6px)',
+        backgroundImage: 'radial-gradient(circle, rgba(20,20,20,0.08) 1.6px, transparent 1.6px)',
         backgroundSize: '26px 26px',
         overflow: 'hidden',
       }}>
