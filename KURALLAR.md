@@ -110,7 +110,7 @@ Brief (kurallar sabit) → moodboard/asset sayfası (2 kopya + seçim) → asset
 ## 11. Listeli Shorts Sistemi — referans 2 video, kalıcı (2026-12-02)
 Klasör `1xA1WWqM73-6uP_JIcl240H_dM-r2ejRo` içindeki 2 video (720×1280, 30fps, 40-61 sn) = yeni üretim standardı. **Maskot kullanıcı tarafından SONRA verilecek**; sistem maskotlu kurulacak, asset gelince takılır.
 
-- **Düzen (9:16):** alt bant (~%78-100) = **karaoke altyazı + maskot** (ortada, ~110px, bounce + göz ifadesi); orta bölge (~%8-55) = içerik sahnesi; zemin **kırık beyaz #F4F4F2 + yumuşak vinyet**.
+- **Düzen (9:16) — REFERANS BİREBİR (2026-12-01 düzeltmesi):** düzen/altyazı referans videodaki gibi kopyalanır; **yalnız renkler bizim**. Alt bantta **karaoke altyazı = 2 kelimelik gruplar** (söylenen kelime KIRMIZI pil + gölge, diğer gri; önceki grup soluk üstte) ~y1470-1660; kicker çip üstte; hero kart büyük ve ortada; ana başlıkta sarı marker; çip'ler hero altında; maskot şeridi şimdilik boş. Konumlar tam oturur; sağ-üst köşe (platform etiketi) boş kalır.
 - **Karaoke altyazı:** kaba grotesk (Archivo Black/ExtraBold); söylenen kelime/kısa grup **KIRMIZI PİL (#E8442E, beyaz yazı)**; diğerleri beyaz/gri düz; 2 satır max, ortada.
 - **İçerik dilbilgisi (listicle):** hook → numaralı maddeler (#N rozeti: 1 altın+taç, 2 mavi, 3+ kırmızı; siyah başlık çubuğu + URL/etiket çipi + 4 nokta ilerleme) → CTA. Hero görseller: **siyah çerçeveli beyaz kart + sert gölge**; tarayıcı/form mockup (imleç tıklama, yazma animasyonu); dev kırmızı sayı kartı (sayaç tick-up); yelpaze kart destesi; "X gibi" pili olan stil önizleme posterleri (kil/3D/film/çizgi); renkli numaralı çip kareleri.
 - **Tipografi aksanı:** ana başlıkta **SARI İŞARETLEME (#FFD84D marker)** vurgu kelimesinde; kelime blokları kırmızı pil.
