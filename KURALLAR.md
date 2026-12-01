@@ -87,3 +87,14 @@ Brief (kurallar sabit) → moodboard/asset sayfası (2 kopya + seçim) → asset
 - Drive'a yükleme: connector `upload_file` + `make_public` (role:"reader").
 - Yeni stil/video denemeleri: en düşük kalite test → kullanıcı onayı → final kalite.
 - Yeni iş akışı (2026-12-01): dış AI kodları sohbete ya da Drive'a parça parça (≤15.000 karakter/dosya) gelir; görsel doğrulama **Remotion Studio canlı önizleme** ile render alınmadan yapılır (kod yaz → Studio'da izle); yalnız teslim mp4 için son render alınır.
+
+## 9. Üretim Hattı v2 — kurulu skill/repo'lar ZORUNLA kullanılır (2026-12-01)
+- **DÜZELTME (kullanıcı, kalıcı):** "kafaya göre üretim yapıp sunma" huyu BIRAKILDI. Her üretimde kurulu TÜM skill/repo/araçlardan destek alınır; vizyonlu olunur.
+- **Kurulu araçlar:** `tools/repos/narrated-explainer` (explainer CLI + storytelling/scene-authoring/quality skill'i) · `tools/repos/vox-style-video` (vox/collage stil sistemi + `src/collage` kiti + cadence/prep_reference/master.py QA scriptleri) · `tools/repos/fanimate` (2D karakter animasyon dokümanları; Rust kurulumu sandbox ağında engelli) · `tools/narrated-venv` (explainer CLI; ses modelleri HF engeli nedeniyle eksik — TTS bizim ses.mp3 ile) · prop bankaları (`kira-props.tsx`, `sinema-sahne.tsx`) · Tabler/Lottie/fontsource.
+- **Süreç (her video):**
+  1. **STORYBOARD ÖNCE KOD** (narrated-explainer): tek çıkarım, hedef kitle, öğretim sırası, düz terim listesi; 3-6 aktör; 5-10 an — her an: t, ekrandaki TEK değişiklik, replik (≤25 kelime, geniş zaman, somut sayı), ses ipucu.
+  2. **Shot list** (vox playbook): her board = tek iddia + hero varlık + hareket fiili + geçiş + clock; her saniye VO'ya bağlı.
+  3. **Görseller:** kanıt/gerçek varlık aranır — uydurulmaz; soyut kavramlar prop bankasından; metin çakışması/kenar kesik YOK; renkler anlam taşır (kalite listesi: narrated-explainer quality-checklist).
+  4. **Ses:** BGM tek yatak; SFX yalnız fiziksel hareket/somut olay; anlatı her zaman baskın; hedef −14 LUFS (vox master.py).
+  5. **QA:** contact-sheet kare incelemesi + cadence kontrolü; kırmızı madde = düzelt + yeniden render.
+  6. **Teslim:** §3.8 kabuk + güvenli bölge + sinematik anlatım korunur.
