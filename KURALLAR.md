@@ -54,6 +54,12 @@
 - Ses: whoosh/impact/click/kağıt/riser/UI — SEÇİCİ, anlatıcı her zaman baskın. Uydurma hukuki idari/ sayı YASAK; CTA metni birebir.
 - Görsel çizgi dili korunur (tek çizgi ailesi) + katmanlı 2.5D derinlik.
 
+## 3.8 KABUK SİSTEMİ + GÜVENLİ BÖLGE (kalıcı — 2026-12-01)
+- **Tüm videolar S20-Kabuk formülünde**: üst bölüm çubuğu (`// NN — ad`) + kırmızı canlı sayaç, akt perdeleri (açık→koyu→açık), alt pipeline paneli, serif başlık + tek kırmızı italik vurgu, dijital CTA (ekran-UI'ı olarak yaşatılır).
+- **Her videonun kodu kendine özel yazılır** (kopya şablon YOK): her video özgün olacak; proplar/sahne tasarımı videoya göre yeniden çizilir. `kira-props.tsx` bankası + Tabler/Lottie/fontsource vb. TÜM kurulu kütüphaneler kullanılır.
+- **GÜVENLİ BÖLGE (9:16 · 1080×1920) — ZORUNLU**: platform UI'ı için **üst 160 px, alt 380 px, sağ 200 px boş** bırakılır; kritik içerik (başlık, sayaç, CTA) yalnız x∈[56, 824], y∈[160, 1540] kutusunda durur.
+- **Profesyonellik standardı**: boşluk ritmi + hizalama, ekranda 1 sn'den uzun hareketsizlik YOK, kesintisiz ses yoğunluğu, kelime senkronu birebir.
+
 ## 4. Asset Üretim Hattı (onaylı yöntem)
 1. İhtiyaç duyulan görselleri **tek sayfada en 6'şar asset** üret (temiz 3×2 grid, izole, beyaz zemin).
 2. **2 kopya üret** → kontrol et → doğru olanı/beğenileni seç (gerekirse A/B yan yana karşılaştır).
