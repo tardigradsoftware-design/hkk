@@ -18,6 +18,8 @@ import "@fontsource/caveat/latin-700.css";
 import "@fontsource/caveat/latin-ext-700.css";
 import "@fontsource/unbounded/latin-800.css";
 import "@fontsource/unbounded/latin-ext-800.css";
+import "@fontsource/unbounded/latin-900.css";
+import "@fontsource/unbounded/latin-ext-900.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
 import "@fontsource/jetbrains-mono/latin-700.css";
 import "@fontsource/playfair-display/latin-400.css";
