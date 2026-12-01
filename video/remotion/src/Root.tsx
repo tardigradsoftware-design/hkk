@@ -1,43 +1,26 @@
+import "@fontsource/anton/latin-400.css";
+import "@fontsource/anton/latin-ext-400.css";
+import "@fontsource/oswald/latin-300.css";
+import "@fontsource/oswald/latin-500.css";
+import "@fontsource/oswald/latin-600.css";
+import "@fontsource/oswald/latin-ext-300.css";
+import "@fontsource/oswald/latin-ext-500.css";
+import "@fontsource/oswald/latin-ext-600.css";
 import React from "react";
-import { AbsoluteFill, Composition, interpolate, useCurrentFrame } from "remotion";
-
-const Demo: React.FC = () => {
-  const frame = useCurrentFrame();
-  const scale = interpolate(frame, [0, 30], [0.8, 1], {
-    extrapolateRight: "clamp",
-  });
-  return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: "#0f172a",
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <h1
-        style={{
-          fontFamily: "sans-serif",
-          color: "#38bdf8",
-          fontSize: 90,
-          transform: `scale(${scale})`,
-        }}
-      >
-        Merhaba Dünya 🎬
-      </h1>
-    </AbsoluteFill>
-  );
-};
+import { Composition } from "remotion";
+import { DURATION, FPS } from "./data";
+import { KiraVideo } from "./Video";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition
-        id="Demo"
-        component={Demo}
-        durationInFrames={90}
-        fps={30}
-        width={1920}
-        height={1080}
+        id="KiraVideosu"
+        component={KiraVideo}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
       />
     </>
   );
