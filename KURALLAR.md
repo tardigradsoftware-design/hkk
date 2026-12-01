@@ -98,3 +98,10 @@ Brief (kurallar sabit) → moodboard/asset sayfası (2 kopya + seçim) → asset
   4. **Ses:** BGM tek yatak; SFX yalnız fiziksel hareket/somut olay; anlatı her zaman baskın; hedef −14 LUFS (vox master.py).
   5. **QA:** contact-sheet kare incelemesi + cadence kontrolü; kırmızı madde = düzelt + yeniden render.
   6. **Teslim:** §3.8 kabuk + güvenli bölge + sinematik anlatım korunur.
+
+## 10. Hukuk Notu kısa serisi (plan-format.md) — 2026-12-01
+- **Kaynak:** Drive `kisa_tts1.xlsx` (VID_001..VID_200 TTS metinleri) + `kisa sesler/VID_NNN_kisa.mp3` (ID eşleşmeli). Metin ASLA uydurulmaz.
+- **Plan JSON** (`plan-format.md` şeması): 4-7 beat; `at` = metindeki başlangıç kelimesi (birebir); stiller **A** (hook/not/count) · **B** (note/steps) · **E** (zoom) · **F** (phone/cta); son beat her zaman **F.cta** ("Yorumlara [KELİME] yaz").
+- **Motor:** `video/remotion/src/hukuk-notu/` (plan + kelime zamanları → sahne). Zamanlama vosk(tr) kelime ölçümünden (`at` kelimesinin başı = sahne açılışı; senkron BİREBİR).
+- **Kurallar:** zemin beyaz · maskot YOK (`mascot:"yok"`) · güvenli bölge §3.8 · sarsıntı yok · vurgu tek renk (accent) · ses = ID'ye ait kisa mp3 + seçici gerçek ses efektleri.
+- **Pilot:** VID_002 ("Adına şirket açılıyor… e-Devlet kilidi") tamam; plan dosyası `src/hukuk-notu/plans/VID_002.ts`.

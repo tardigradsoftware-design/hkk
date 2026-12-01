@@ -45,6 +45,7 @@ import { S18Akis } from "./styles/S18-Akis";
 import { S19Denge } from "./styles/S19-Denge";
 import { S20Kabuk } from "./styles/S20-Kabuk";
 import { S21Sinema } from "./styles/S21-Sinema";
+import { HukukNotu } from "./hukuk-notu/HukukNotu";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -198,6 +199,14 @@ export const RemotionRoot: React.FC = () => {
         component={S21Sinema}
         durationInFrames={DURATION}
         fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="VID002-HukukNotu"
+        component={HukukNotu}
+        durationInFrames={700}
+        fps={30}
         width={1080}
         height={1920}
       />
