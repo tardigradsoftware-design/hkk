@@ -25,6 +25,10 @@ import "@fontsource/jetbrains-mono/latin-700.css";
 import "@fontsource/playfair-display/latin-400.css";
 import "@fontsource/playfair-display/latin-400-italic.css";
 import "@fontsource/playfair-display/latin-700.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/inter/latin-700.css";
 import React from "react";
 import { Composition } from "remotion";
 import { DURATION, FPS } from "./data";
@@ -50,6 +54,7 @@ import { S21Sinema } from "./styles/S21-Sinema";
 import { HukukNotu } from "./hukuk-notu/HukukNotu";
 import { VID002Anim } from "./hukuk-notu/VID002-Anim";
 import { VID003Listeli } from "./listeli/VID003";
+import { VID003Stil2 } from "./stil2/VID003S2";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -225,6 +230,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="VID003-Listeli"
         component={VID003Listeli}
+        durationInFrames={690}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="VID003-Stil2"
+        component={VID003Stil2}
         durationInFrames={690}
         fps={30}
         width={1080}
