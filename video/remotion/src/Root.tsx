@@ -6,10 +6,23 @@ import "@fontsource/oswald/latin-600.css";
 import "@fontsource/oswald/latin-ext-300.css";
 import "@fontsource/oswald/latin-ext-500.css";
 import "@fontsource/oswald/latin-ext-600.css";
+import "@fontsource/poppins/latin-400.css";
+import "@fontsource/poppins/latin-600.css";
+import "@fontsource/poppins/latin-700.css";
+import "@fontsource/poppins/latin-800.css";
+import "@fontsource/poppins/latin-ext-400.css";
+import "@fontsource/poppins/latin-ext-600.css";
+import "@fontsource/poppins/latin-ext-700.css";
+import "@fontsource/poppins/latin-ext-800.css";
+import "@fontsource/caveat/latin-700.css";
+import "@fontsource/caveat/latin-ext-700.css";
 import React from "react";
 import { Composition } from "remotion";
 import { DURATION, FPS } from "./data";
 import { KiraVideo } from "./Video";
+import { MinimalFlat } from "./styles/MinimalFlat";
+import { Whiteboard } from "./styles/Whiteboard";
+import { Infografik } from "./styles/Infografik";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -17,6 +30,30 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="KiraVideosu"
         component={KiraVideo}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S1-Minimal"
+        component={MinimalFlat}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S4-Whiteboard"
+        component={Whiteboard}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S7-Infografik"
+        component={Infografik}
         durationInFrames={DURATION}
         fps={FPS}
         width={1080}
