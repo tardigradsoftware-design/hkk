@@ -1,6 +1,6 @@
-# YapayTU Remotion shorts
+# Remotion Shorts — Açık Devre
 
-The active requested cut is VID_015. See [STIL.md](STIL.md) for visual rules and [WORKFLOW.md](WORKFLOW.md) for the approval and QC sequence.
+The active cut is VID_015 in the original Açık Devre style. See [STIL.md](STIL.md) for visual rules, [MOTION_REFERENCES.md](MOTION_REFERENCES.md) for the Opus Motion Library references and compatibility choice, and [WORKFLOW.md](WORKFLOW.md) for the approval and QC sequence.
 
 ```bash
 npm install
