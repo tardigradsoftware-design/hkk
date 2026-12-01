@@ -106,3 +106,15 @@ Brief (kurallar sabit) → moodboard/asset sayfası (2 kopya + seçim) → asset
 - **Kurallar:** zemin beyaz · maskot YOK (`mascot:"yok"`) · güvenli bölge §3.8 · sarsıntı yok · vurgu tek renk (accent) · ses = ID'ye ait kisa mp3 + seçici gerçek ses efektleri.
 - **Pilot:** VID_002 ("Adına şirket açılıyor… e-Devlet kilidi") tamam; plan dosyası `src/hukuk-notu/plans/VID_002.ts`.
 - **KALICI DÜZELTME (2026-12-01):** anlatım **GERÇEK ANİMASYON** ile olur — repliğin olayı nesne animasyonlarıyla oynanır (sızan veri parçacıkları, yığılan borç kağıtları, kapıya uçan haciz zarfı, açılan kilit, kalkandan seken ok…). Statik kart/tipografi YETMEZ. Estetik = örnek video: krem zemin · koyu çizgi illüstrasyon · kırmızı tek vurgu · doodle hareket çizgileri. Etiket/pill'ler güvenli bölge içinde, çakışma/taşma YOK.
+
+## 11. Listeli Shorts Sistemi — referans 2 video, kalıcı (2026-12-02)
+Klasör `1xA1WWqM73-6uP_JIcl240H_dM-r2ejRo` içindeki 2 video (720×1280, 30fps, 40-61 sn) = yeni üretim standardı. **Maskot kullanıcı tarafından SONRA verilecek**; sistem maskotlu kurulacak, asset gelince takılır.
+
+- **Düzen (9:16):** alt bant (~%78-100) = **karaoke altyazı + maskot** (ortada, ~110px, bounce + göz ifadesi); orta bölge (~%8-55) = içerik sahnesi; zemin **kırık beyaz #F4F4F2 + yumuşak vinyet**.
+- **Karaoke altyazı:** kaba grotesk (Archivo Black/ExtraBold); söylenen kelime/kısa grup **KIRMIZI PİL (#E8442E, beyaz yazı)**; diğerleri beyaz/gri düz; 2 satır max, ortada.
+- **İçerik dilbilgisi (listicle):** hook → numaralı maddeler (#N rozeti: 1 altın+taç, 2 mavi, 3+ kırmızı; siyah başlık çubuğu + URL/etiket çipi + 4 nokta ilerleme) → CTA. Hero görseller: **siyah çerçeveli beyaz kart + sert gölge**; tarayıcı/form mockup (imleç tıklama, yazma animasyonu); dev kırmızı sayı kartı (sayaç tick-up); yelpaze kart destesi; "X gibi" pili olan stil önizleme posterleri (kil/3D/film/çizgi); renkli numaralı çip kareleri.
+- **Tipografi aksanı:** ana başlıkta **SARI İŞARETLEME (#FFD84D marker)** vurgu kelimesinde; kelime blokları kırmızı pil.
+- **Palet:** bg #F4F4F2 · ink #141414 · KIRMIZI #E8442E (tek ana vurgu) · sarı #FFD84D (highlight) · rozetlerde mavi/mor/altın/yeşil ikincil.
+- **Hareket:** sticker pop-in (spring + hafif rotasyon), sayaç tick-up, kart fanning, konfeti kıvılcım, maskot bob; kamera genelde sabit; sahne geçişleri hızlı kayma/sert kesme; **sarsıntı/zıplama YOK**.
+- **CTA final:** soru + büyük kırmızı pil ("SADECE SAYIYI YAZ" / "YORUMA STÜDYO") — yoruma yazılacak kelime.
+- **Motor:** bu sistem `listeli/` motoru olarak kurulacak; her video kendi planıyla (ID, N madde, hero türleri, CTA kelimesi). TTS metni + ses yine `kisa_tts1.xlsx` / `kisa sesler` ID eşleşmesinden; kelime senkronu birebir (vosk).
