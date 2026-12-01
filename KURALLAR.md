@@ -79,3 +79,4 @@ Brief (kurallar sabit) → moodboard/asset sayfası (2 kopya + seçim) → asset
 - Stil üretim arka planı: ffmpeg (key/crop/overlay), Pillow venv (bbox/kırpma), Remotion (motor), generate_image (AI görsel).
 - Drive'a yükleme: connector `upload_file` + `make_public` (role:"reader").
 - Yeni stil/video denemeleri: en düşük kalite test → kullanıcı onayı → final kalite.
+- Yeni iş akışı (2026-12-01): dış AI kodları sohbete ya da Drive'a parça parça (≤15.000 karakter/dosya) gelir; görsel doğrulama **Remotion Studio canlı önizleme** ile render alınmadan yapılır (kod yaz → Studio'da izle); yalnız teslim mp4 için son render alınır.

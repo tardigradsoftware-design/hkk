@@ -16,6 +16,10 @@ import "@fontsource/poppins/latin-ext-700.css";
 import "@fontsource/poppins/latin-ext-800.css";
 import "@fontsource/caveat/latin-700.css";
 import "@fontsource/caveat/latin-ext-700.css";
+import "@fontsource/unbounded/latin-800.css";
+import "@fontsource/unbounded/latin-ext-800.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
+import "@fontsource/jetbrains-mono/latin-700.css";
 import React from "react";
 import { Composition } from "remotion";
 import { DURATION, FPS } from "./data";
@@ -33,6 +37,9 @@ import { SadeVektor } from "./styles/SadeVektor";
 import { LineDil } from "./styles/LineDil";
 import { Premium } from "./styles/Premium";
 import { BaskaAI } from "./styles/S16-BaskaAI";
+import { S17Yuzen } from "./styles/S17-Yuzen";
+import { S18Akis } from "./styles/S18-Akis";
+import { S19Denge } from "./styles/S19-Denge";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -144,6 +151,30 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="S16-BaskaAI"
         component={BaskaAI}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S17-Yuzen"
+        component={S17Yuzen}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S18-Akis"
+        component={S18Akis}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S19-Denge"
+        component={S19Denge}
         durationInFrames={DURATION}
         fps={FPS}
         width={1080}
