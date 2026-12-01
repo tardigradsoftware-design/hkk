@@ -32,6 +32,7 @@ import { KartRobot } from "./styles/KartRobot";
 import { SadeVektor } from "./styles/SadeVektor";
 import { LineDil } from "./styles/LineDil";
 import { Premium } from "./styles/Premium";
+import { BaskaAI } from "./styles/S16-BaskaAI";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -135,6 +136,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="S15-Premium"
         component={Premium}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S16-BaskaAI"
+        component={BaskaAI}
         durationInFrames={DURATION}
         fps={FPS}
         width={1080}
