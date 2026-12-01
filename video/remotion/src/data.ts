@@ -1,4 +1,6 @@
-// Zamanlama: ses sessizlik analizinden olculen bloklar (saniye)
+import WT from "./word_timing.json";
+
+// Yedek zamanlama: ses sessizlik analizinden olculen bloklar (saniye)
 export const FPS = 30;
 export const DURATION = 750; // 25 saniye
 
@@ -91,7 +93,7 @@ function weight(word: string): number {
   return word.replace(/[^\p{L}\p{N}]/gu, "").length + 2.2;
 }
 
-function build(): Group[] {
+function fallbackBuild(): Group[] {
   const out: Group[] = [];
   for (const seg of SEGMENTS) {
     const total = seg.groups.reduce(
@@ -115,5 +117,64 @@ function build(): Group[] {
   return out;
 }
 
-export const GROUPS: Group[] = build();
-export const CTA_START = 21.55;
+// ---------------------------------------------------------------------------
+// Whisper kelime zamanlamalari ile hizalama (word_timing.json CI'da uretilir)
+// ---------------------------------------------------------------------------
+const norm = (s: string) =>
+  s.toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]/gu, "");
+
+function whisperAlign(groups: Group[]): Group[] {
+  const ww = (WT.words as { word: string; start: number; end: number }[])
+    .map((w) => ({ n: norm(w.word), s: w.start, e: w.end }))
+    .filter((w) => w.n.length > 0);
+  if (ww.length === 0) return groups;
+
+  let wi = 0;
+  let lastEnd = 0;
+  for (const g of groups) {
+    const starts: number[] = [];
+    let gStart: number | null = null;
+    let gEnd = g.end;
+    for (const word of g.words) {
+      const target = norm(word);
+      let acc = "";
+      let s0: number | null = null;
+      let e0: number | null = null;
+      while (wi < ww.length && (acc.length < target.length || acc === "")) {
+        acc += ww[wi].n;
+        if (s0 === null) s0 = ww[wi].s;
+        e0 = ww[wi].e;
+        wi++;
+        if (acc === target || acc.startsWith(target)) break;
+      }
+      if (s0 !== null && (target.startsWith(acc) || acc.startsWith(target))) {
+        starts.push(s0);
+        if (gStart === null) gStart = s0;
+        gEnd = e0 ?? gEnd;
+        lastEnd = Math.max(lastEnd, e0 ?? 0);
+      } else {
+        // eslesmeyen kelime: yedek tahmin
+        starts.push(g.start + starts.length * 0.3);
+      }
+    }
+    g.wordStarts = starts;
+    g.start = Math.max(0, (gStart ?? g.start) - 0.05);
+    g.end = gEnd;
+  }
+  return groups;
+}
+
+const HAS_WHISPER = ((WT.words as unknown[]) || []).length > 0;
+export const GROUPS: Group[] = HAS_WHISPER
+  ? whisperAlign(fallbackBuild())
+  : fallbackBuild();
+
+const lastWordEnd = HAS_WHISPER
+  ? Math.max(
+      ...(WT.words as { end: number }[]).map((w) => w.end),
+      0
+    )
+  : 0;
+export const CTA_START = HAS_WHISPER
+  ? Math.min(21.6, Math.max(21.2, lastWordEnd + 0.3))
+  : 21.55;

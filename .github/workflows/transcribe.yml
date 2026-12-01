@@ -1,0 +1,43 @@
+name: Transcribe (Whisper)
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "faster-whisper model (tiny/base/small/medium/large-v3)"
+        default: "large-v3"
+
+permissions:
+  contents: write
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-${{ inputs.model }}
+
+      - name: Install faster-whisper
+        run: pip install faster-whisper
+
+      - name: Transcribe with word timestamps
+        env:
+          WHISPER_MODEL: ${{ inputs.model }}
+        run: python .github/scripts/transcribe.py
+
+      - name: Commit word timing
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add video/remotion/src/word_timing.json
+          git diff --cached --quiet || git commit -m "ci: kelime zamanlamalari (whisper ${{ inputs.model }})"
+          git push origin HEAD:${{ github.ref_name }}
