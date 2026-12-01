@@ -1,7 +1,7 @@
-// VID003.tsx — Listeli Shorts Sistemi (KURALLAR §11). Maskotsuz (asset sonra).
-// Sahneye özel çizimler: banka+makas+poliçe · kopan zincir · banka camı+bubble · 3 adım kartı ·
-// cüzdana akan paralar · rehber kitapçığı. Karaoke kelime senkronu birebir (vosk).
-// Zemin kırık beyaz + vinyet · kartlar siyah çerçeveli · kırmızı #E8442E · sarı marker #FFD84D.
+// VID003.tsx (v2) — Listeli Shorts Sistemi. Düzen REFERANS birebir: altyazı alt bantta,
+// hero büyük ve ortada, kicker üstte, çip'ler altta. Sadece palet bizim. Animasyonlar GÜÇLÜ.
+// Karaoke = 2 kelimelik gruplar (referanstaki gibi): söylenen KIRMIZI pil, diğer GRİ.
+// Maskot şeridi şimdilik boş (asset sonra). Sahneye özel çizimler korundu, büyütüldü.
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, Audio, staticFile, interpolate, Easing } from 'remotion';
 import { VID003_WORDS } from './vid003-words';
@@ -13,244 +13,294 @@ const YEL = '#FFD84D';
 const BLU = '#2D6BFF';
 const GRN = '#22B14C';
 const PAPER = '#FFFFFF';
+const GRAY = '#C6C2B8';
 const DISP = '"Poppins", sans-serif';
 const FPS = 30;
 const DUR = 690;
 
-const S = [0.3, 4.74, 7.23, 9.6, 13.86, 16.56]; // beat başları (at kelimeleri)
-const E = { kes: 1.86, fiyat: 2.58, snap: 6.39, xstamp: 8.8, adim1: 9.6, adim2: 11.07, strike: 11.91, adim3: 12.54, iptal: 13.11, coins: 13.86, yaz: 17.19, gonder: 17.88, ucur: 21.51 };
+const S = [0.3, 4.74, 7.23, 9.6, 13.86, 16.56];
+const E = { kes: 1.86, fiyat: 2.58, snap: 6.39, xstamp: 8.8, adim2: 11.07, strike: 11.91, adim3: 12.54, iptal: 13.11, yaz: 17.19, gonder: 17.88, ucur: 21.51 };
 
 const EASE = Easing.bezier(0.16, 1, 0.3, 1);
 const p01 = (v: number) => interpolate(v, [0, 1], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE });
 
-// ——— karaoke altyazı (kelime kelime, birebir) ———
+// ——— karaoke: 2 kelimelik gruplar (referans düzeni) ———
+type Chunk = { ws: typeof VID003_WORDS; s: number; e: number };
+const CHUNKS: Chunk[] = [];
+for (let i = 0; i < VID003_WORDS.length; i += 2) {
+  const ws = VID003_WORDS.slice(i, i + 2);
+  CHUNKS.push({ ws, s: ws[0].s, e: ws[ws.length - 1].e });
+}
+
 const Karaoke: React.FC<{ frame: number }> = ({ frame }) => {
   const t = frame / FPS;
-  let cur = -1;
-  VID003_WORDS.forEach((w, i) => { if (t >= w.s) cur = i; });
-  const from = Math.max(0, cur - 5);
-  const to = Math.min(VID003_WORDS.length, cur + 7);
-  const win = VID003_WORDS.slice(from, to);
+  let cur = 0;
+  CHUNKS.forEach((c, i) => { if (t >= c.s) cur = i; });
+  const prev = CHUNKS[cur - 1];
+  const c = CHUNKS[cur];
   return (
-    <div style={{
-      position: 'absolute', left: 56, top: 1392, width: 768, height: 148,
-      display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center',
-      alignContent: 'center', gap: '10px 12px',
-    }}>
-      {win.map((w, i) => {
-        const idx = from + i;
-        const spoken = t >= w.e;
-        const active = idx === cur;
-        return (
-          <span key={idx} style={{
-            fontFamily: DISP, fontWeight: 800, fontSize: active ? 50 : 44, lineHeight: 1.1,
-            color: active ? '#FFF' : spoken ? '#B9B4A9' : '#3A362E',
-            background: active ? RED : 'transparent',
-            padding: active ? '4px 20px' : '0', borderRadius: 12,
-            transform: active ? 'scale(1.04)' : 'none',
-          }}>{w.w}</span>
-        );
-      })}
+    <div style={{ position: 'absolute', left: 40, top: 1470, width: 1000, textAlign: 'center' }}>
+      {prev && (
+        <div style={{ fontFamily: DISP, fontWeight: 800, fontSize: 40, color: GRAY, opacity: 0.55, marginBottom: 14 }}>
+          {prev.ws.map((w) => w.w).join(' ')}
+        </div>
+      )}
+      <div style={{ display: 'flex', justifyContent: 'center', gap: 16 }}>
+        {c.ws.map((w, i) => {
+          const active = t >= w.s && t < w.e + 0.22;
+          return (
+            <span key={i} style={{
+              fontFamily: DISP, fontWeight: 800, fontSize: 66, lineHeight: 1.12,
+              color: active ? '#FFF' : '#8F8B81',
+              background: active ? RED : 'transparent',
+              padding: active ? '6px 26px' : '6px 4px', borderRadius: 16,
+              transform: active ? 'scale(1.06) rotate(-1deg)' : 'none',
+              boxShadow: active ? '0 10px 24px rgba(232,68,46,0.35)' : 'none',
+            }}>{w.w}</span>
+          );
+        })}
+      </div>
     </div>
   );
 };
 
-// ——— ortak parçalar ———
+// ——— ortak parçalar (güçlü hareketler) ———
 const Kicker: React.FC<{ text: string; rel: number }> = ({ text, rel }) => {
-  const p = p01(rel / 12);
+  const p = p01(rel / 8);
   return (
     <div style={{
-      position: 'absolute', left: 56, top: 190, opacity: p, transform: `translateY(${(1 - p) * -16}px)`,
-      fontFamily: DISP, fontWeight: 800, fontSize: 34, letterSpacing: 3, color: '#FFF',
-      background: INK, padding: '10px 26px', borderRadius: 12,
+      position: 'absolute', left: 70, top: 110, opacity: p,
+      transform: `translateX(${(1 - p) * -40}px) rotate(-1.2deg)`,
+      fontFamily: DISP, fontWeight: 800, fontSize: 36, letterSpacing: 3, color: '#FFF',
+      background: INK, padding: '12px 28px', borderRadius: 14, boxShadow: '6px 8px 0 rgba(20,20,20,0.18)',
     }}>{text}</div>
   );
 };
 
-const Mark: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span style={{
-    background: YEL, padding: '0 14px', borderRadius: 8, display: 'inline-block',
-    transform: 'rotate(-1deg)', boxShadow: 'inset 0 -6px 0 rgba(0,0,0,0.06)',
-  }}>{children}</span>
-);
+const Mark: React.FC<{ children: React.ReactNode; rel?: number }> = ({ children, rel = 0 }) => {
+  const w = p01(rel / 10);
+  return (
+    <span style={{ position: 'relative', display: 'inline-block', padding: '0 14px', transform: 'rotate(-1deg)', isolation: 'isolate' }}>
+      <span style={{
+        position: 'absolute', left: 0, top: '12%', height: '88%', width: `${w * 100}%`,
+        background: YEL, borderRadius: 8, zIndex: 0, boxShadow: 'inset 0 -8px 0 rgba(0,0,0,0.07)',
+      }} />
+      <span style={{ position: 'relative', zIndex: 1 }}>{children}</span>
+    </span>
+  );
+};
 
-const Head: React.FC<{ lines: React.ReactNode[]; rel: number; y?: number; size?: number }> = ({ lines, rel, y = 300, size = 80 }) => (
-  <div style={{ position: 'absolute', left: 56, top: y, width: 768 }}>
+// kelime kelime güçlü başlık girişi
+const Head: React.FC<{ lines: React.ReactNode[]; rel: number; y?: number; size?: number }> = ({ lines, rel, y = 180, size = 66 }) => (
+  <div style={{ position: 'absolute', left: 70, top: y, width: 940 }}>
     {lines.map((ln, i) => {
-      const p = p01((rel - i * 5) / 14);
+      const p = p01((rel - i * 4) / 10);
       return (
         <div key={i} style={{
           fontFamily: DISP, fontWeight: 800, fontSize: size, lineHeight: 1.14, color: INK,
-          opacity: p, transform: `translateY(${(1 - p) * 26}px)`,
+          opacity: p, transform: `translateY(${(1 - p) * 38}px) scale(${0.96 + p * 0.04})`,
         }}>{ln}</div>
       );
     })}
   </div>
 );
 
-const Card: React.FC<{ x: number; y: number; w: number; h: number; rel: number; rot?: number; children: React.ReactNode; delay?: number }> = ({ x, y, w, h, rel, rot = -1.2, children, delay = 0 }) => {
+const Card: React.FC<{ x: number; y: number; w: number; h: number; rel: number; rot?: number; children: React.ReactNode; delay?: number; float?: number }> = ({ x, y, w, h, rel, rot = -1.2, children, delay = 0, float = 0 }) => {
   const { fps } = useVideoConfig();
-  const pop = spring({ frame: rel - delay, fps, config: { damping: 14, mass: 0.9 }, durationInFrames: 20 });
+  const frame = useCurrentFrame();
+  const pop = spring({ frame: rel - delay, fps, config: { damping: 11, mass: 0.9 }, durationInFrames: 18 });
+  const bob = Math.sin((frame + delay * 7) / 22) * (float || 2.5);
   return (
     <div style={{
       position: 'absolute', left: x, top: y, width: w, height: h,
-      background: PAPER, border: `6px solid ${INK}`, borderRadius: 26,
-      boxShadow: '0 18px 40px rgba(20,20,20,0.14)',
-      transform: `rotate(${rot}deg) scale(${0.86 + pop * 0.14})`, opacity: pop > 0.02 ? 1 : 0,
+      background: PAPER, border: `7px solid ${INK}`, borderRadius: 30,
+      boxShadow: '0 26px 54px rgba(20,20,20,0.18)',
+      transform: `translateY(${bob}px) rotate(${rot}deg) scale(${0.8 + pop * 0.2})`, opacity: pop > 0.02 ? 1 : 0,
     }}>{children}</div>
   );
 };
 
 const Dashes: React.FC<{ x: number; y: number; rot?: number; rel: number; color?: string }> = ({ x, y, rot = 0, rel, color = INK }) => {
-  const p = p01(rel / 10);
+  const p = p01(rel / 8);
   return (
-    <svg style={{ position: 'absolute', left: x, top: y, transform: `rotate(${rot}deg)`, opacity: p * 0.7 }} width={150} height={50}>
+    <svg style={{ position: 'absolute', left: x, top: y, transform: `rotate(${rot}deg)`, opacity: p * 0.7 }} width={170} height={54}>
       {[0, 1, 2].map((i) => (
-        <line key={i} x1={i * 46} y1={10 + (i % 2) * 20} x2={i * 46 + 28} y2={10 + (i % 2) * 20} stroke={color} strokeWidth={7} strokeLinecap="round" />
+        <line key={i} x1={i * 52} y1={10 + (i % 2) * 24} x2={i * 52 + 32} y2={10 + (i % 2) * 24} stroke={color} strokeWidth={8} strokeLinecap="round" />
       ))}
     </svg>
   );
 };
 
+const Chip: React.FC<{ x: number; y: number; text: string; rel: number; red?: boolean; rot?: number }> = ({ x, y, text, rel, red, rot = -1.5 }) => {
+  const { fps } = useVideoConfig();
+  const pop = spring({ frame: rel, fps, config: { damping: 12 }, durationInFrames: 16 });
+  return (
+    <div style={{
+      position: 'absolute', left: x, top: y, transform: `rotate(${rot}deg) scale(${0.7 + pop * 0.3})`, opacity: pop > 0.02 ? 1 : 0,
+      fontFamily: DISP, fontWeight: 800, fontSize: 40, color: red ? '#FFF' : INK,
+      background: red ? RED : PAPER, border: `5px solid ${INK}`, padding: '14px 32px', borderRadius: 999,
+      boxShadow: '5px 8px 0 rgba(20,20,20,0.16)', whiteSpace: 'nowrap',
+    }}>{text}</div>
+  );
+};
+
 // ——— S1: banka + makasla kesilen poliçe + fiyat etiketi ———
 const S1: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
-  const snip = interpolate(rel, [Math.round((E.kes - S[0]) * FPS), Math.round((E.kes - S[0]) * FPS) + 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE });
-  const fly = interpolate(rel, [Math.round((E.fiyat - S[0]) * FPS), Math.round((E.fiyat - S[0]) * FPS) + 14], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE });
-  const tag = spring({ frame: rel - Math.round((E.fiyat - S[0]) * FPS), fps: FPS, config: { damping: 11 }, durationInFrames: 18 });
+  const snip = interpolate(rel, [Math.round((E.kes - S[0]) * FPS), Math.round((E.kes - S[0]) * FPS) + 8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+  const fly = interpolate(rel, [Math.round((E.fiyat - S[0]) * FPS), Math.round((E.fiyat - S[0]) * FPS) + 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE });
+  const tag = spring({ frame: rel - Math.round((E.fiyat - S[0]) * FPS), fps: FPS, config: { damping: 9, mass: 0.8 }, durationInFrames: 18 });
   return (
     <>
       <Kicker text="KREDİDEN KESEN" rel={rel} />
-      <Head lines={[<>Bankadan kredi</>, <>çekerken kesilen</>, <><Mark>hayat sigortası</Mark></>]} rel={rel} size={76} />
-      {/* hero kart: banka + kesilen poliçe */}
-      <Card x={96} y={560} w={690} h={560} rel={rel} rot={-1}>
-        <svg width={678} height={548} viewBox="0 0 678 548">
-          {/* banka cephesi */}
-          <rect x={40} y={330} width={250} height={180} rx={12} fill={BG} stroke={INK} strokeWidth={8} />
-          <rect x={24} y={300} width={282} height={40} rx={10} fill={INK} />
-          {[70, 130, 190, 250].map((x) => <rect key={x} x={x} y={348} width={34} height={150} fill={PAPER} stroke={INK} strokeWidth={7} />)}
-          <rect x={120} y={430} width={70} height={80} fill={INK} />
-          {/* kesilen poliçe — iki parça */}
-          <g transform={`translate(${280 + fly * 120}, 60) rotate(${-6 + fly * 16})`}>
-            <path d="M0 0 h150 l-16 34 16 34 h-150 z" fill={PAPER} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
-            <line x1={16} y1={22} x2={110} y2={22} stroke={RED} strokeWidth={8} strokeLinecap="round" />
-            <line x1={16} y1={48} x2={86} y2={48} stroke={INK} strokeWidth={8} strokeLinecap="round" />
+      <Head
+        lines={[<>Bankadan kredi</>, <>çekerken kesilen</>, <><Mark rel={rel - 6}>hayat sigortası</Mark></>]}
+        rel={rel} size={68} y={185}
+      />
+      <Card x={110} y={470} w={860} h={620} rel={rel} rot={-1} float={3}>
+        <svg width={846} height={606} viewBox="0 0 846 606">
+          {/* banka cephesi — büyük */}
+          <rect x={40} y={340} width={330} height={230} rx={14} fill={BG} stroke={INK} strokeWidth={10} />
+          <rect x={20} y={302} width={370} height={52} rx={12} fill={INK} />
+          {[80, 155, 230, 305].map((x) => <rect key={x} x={x} y={362} width={44} height={196} fill={PAPER} stroke={INK} strokeWidth={9} />)}
+          <rect x={150} y={468} width={90} height={102} fill={INK} />
+          {/* kesilen poliçe parçaları */}
+          <g transform={`translate(${300 + fly * 190}, ${50 - fly * 30}) rotate(${-8 + fly * 22})`}>
+            <path d="M0 0 h190 l-20 44 20 44 h-190 z" fill={PAPER} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+            <line x1={22} y1={28} x2={140} y2={28} stroke={RED} strokeWidth={10} strokeLinecap="round" />
+            <line x1={22} y1={62} x2={110} y2={62} stroke={INK} strokeWidth={10} strokeLinecap="round" />
           </g>
-          <g transform="translate(430, 120) rotate(4)">
-            <path d="M0 0 h150 l16 34 -16 34 h-150 z" fill={PAPER} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
-            <line x1={30} y1={22} x2={130} y2={22} stroke={INK} strokeWidth={8} strokeLinecap="round" />
-            <line x1={54} y1={48} x2={130} y2={48} stroke={INK} strokeWidth={8} strokeLinecap="round" />
+          <g transform={`translate(520, 130) rotate(${6 - fly * 10})`}>
+            <path d="M0 0 h190 l20 44 -20 44 h-190 z" fill={PAPER} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+            <line x1={38} y1={28} x2={162} y2={28} stroke={INK} strokeWidth={10} strokeLinecap="round" />
+            <line x1={62} y1={62} x2={162} y2={62} stroke={INK} strokeWidth={10} strokeLinecap="round" />
           </g>
-          {/* makas — kapanır */}
-          <g transform={`translate(430, 240) rotate(${-24 + snip * 18})`}>
-            <circle cx={0} cy={90} r={22} fill="none" stroke={INK} strokeWidth={9} />
-            <circle cx={40} cy={90} r={22} fill="none" stroke={INK} strokeWidth={9} />
-            <line x1={8} y1={72} x2={64} y2={-30} stroke={INK} strokeWidth={11} strokeLinecap="round" />
-            <line x1={32} y1={72} x2={-24} y2={-30} stroke={INK} strokeWidth={11} strokeLinecap="round" />
+          {/* makas — sert kapanış */}
+          <g transform={`translate(520, 270) rotate(${-30 + snip * 26})`}>
+            <circle cx={0} cy={110} r={28} fill="none" stroke={INK} strokeWidth={12} />
+            <circle cx={50} cy={110} r={28} fill="none" stroke={INK} strokeWidth={12} />
+            <line x1={10} y1={88} x2={76} y2={-36} stroke={INK} strokeWidth={14} strokeLinecap="round" />
+            <line x1={40} y1={88} x2={-26} y2={-36} stroke={INK} strokeWidth={14} strokeLinecap="round" />
           </g>
-          {/* kesikli kesim çizgisi */}
-          <line x1={424} y1={60} x2={424} y2={210} stroke={RED} strokeWidth={7} strokeDasharray="14 12" opacity={1 - snip * 0.6} />
+          <line x1={508} y1={50} x2={508} y2={250} stroke={RED} strokeWidth={8} strokeDasharray="16 14" opacity={1 - snip * 0.7} />
+          {/* kesik çizgisi kıvılcımları */}
+          {snip > 0.3 && <>
+            <line x1={508} y1={40} x2={530} y2={10} stroke={RED} strokeWidth={9} strokeLinecap="round" />
+            <line x1={508} y1={258} x2={532} y2={290} stroke={RED} strokeWidth={9} strokeLinecap="round" />
+          </>}
         </svg>
       </Card>
-      {/* fiyat etiketi — pop */}
+      {/* fiyat etiketi — punch */}
       <div style={{
-        position: 'absolute', left: 430, top: 640, transform: `rotate(6deg) scale(${0.7 + tag * 0.3})`, opacity: tag > 0.02 ? 1 : 0,
+        position: 'absolute', left: 610, top: 430,
+        transform: `rotate(${2 + (1 - tag) * 18}deg) scale(${0.5 + tag * 0.5})`, opacity: tag > 0.02 ? 1 : 0,
       }}>
         <div style={{
-          fontFamily: DISP, fontWeight: 800, fontSize: 58, color: '#FFF', background: RED,
-          padding: '18px 34px', borderRadius: 18, boxShadow: '0 12px 24px rgba(232,68,46,0.35)',
+          fontFamily: DISP, fontWeight: 800, fontSize: 64, color: '#FFF', background: RED,
+          padding: '20px 38px', borderRadius: 20, boxShadow: '0 18px 36px rgba(232,68,46,0.4)',
         }}>BİNLERCE ₺</div>
       </div>
-      <Dashes x={120} y={1180} rel={rel - 12} />
+      <Chip x={120} y={1240} text="kesilen poliçe" rel={rel - 10} rot={-1.6} />
+      <Chip x={520} y={1240} text="haberin bile yok" rel={rel - 16} red rot={1.4} />
+      <Dashes x={90} y={1130} rel={rel - 8} />
     </>
   );
 };
 
 // ——— S2: ZORUNLU DEĞİL + kopan zincir ———
 const S2: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
-  const snap = interpolate(rel, [Math.round((E.snap - S[1]) * FPS), Math.round((E.snap - S[1]) * FPS) + 16], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE });
+  const snap = interpolate(rel, [Math.round((E.snap - S[1]) * FPS), Math.round((E.snap - S[1]) * FPS) + 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+  const { fps } = useVideoConfig();
+  const punch = spring({ frame: rel - 8, fps, config: { damping: 10 }, durationInFrames: 18 });
   return (
     <>
       <Kicker text="YASAL GERÇEK" rel={rel} />
-      <div style={{ position: 'absolute', left: 56, top: 300, width: 768 }}>
+      <div style={{ position: 'absolute', left: 70, top: 190, width: 940 }}>
         <div style={{
-          fontFamily: DISP, fontWeight: 800, fontSize: 96, lineHeight: 1.08, color: INK,
-          opacity: p01(rel / 12), transform: `translateY(${(1 - p01(rel / 12)) * 24}px)`,
+          fontFamily: DISP, fontWeight: 800, fontSize: 88, lineHeight: 1.1, color: INK,
+          opacity: p01(rel / 8), transform: `translateY(${(1 - p01(rel / 8)) * 34}px)`,
         }}>
-          aslında <Mark>yasal olarak</Mark>
+          aslında <Mark rel={rel - 4}>yasal olarak</Mark>
         </div>
         <div style={{
-          fontFamily: DISP, fontWeight: 800, fontSize: 108, lineHeight: 1.05, color: RED, marginTop: 12,
-          opacity: p01((rel - 10) / 12), transform: `scale(${0.9 + p01((rel - 10) / 12) * 0.1})`, transformOrigin: 'left top',
+          fontFamily: DISP, fontWeight: 800, fontSize: 128, lineHeight: 1.04, color: RED, marginTop: 12,
+          transform: `scale(${0.86 + punch * 0.14})`, transformOrigin: 'left top',
+          opacity: punch > 0.02 ? 1 : 0, textShadow: '6px 8px 0 rgba(232,68,46,0.18)',
         }}>ZORUNLU DEĞİL.</div>
       </div>
-      {/* kopan zincir — iki yarı seker */}
-      <div style={{ position: 'absolute', left: 190, top: 720, transform: 'scale(0.86)', transformOrigin: 'top left' }}>
-        <svg width={640} height={320} viewBox="0 0 640 320">
+      {/* kopan zincir — sert sekme */}
+      <div style={{ position: 'absolute', left: 150, top: 620 }}>
+        <svg width={780} height={380} viewBox="0 0 780 380">
           {[0, 1, 2].map((i) => (
-            <g key={i} transform={`translate(${-snap * (30 + i * 26)}, ${-snap * (16 + i * 14)}) rotate(${-snap * (8 + i * 5)} 160 160)`}>
-              <rect x={60 + i * 78} y={130} width={78} height={60} rx={28} fill="none" stroke={INK} strokeWidth={12} />
+            <g key={i} transform={`translate(${-snap * (60 + i * 50)}, ${-snap * (30 + i * 26)}) rotate(${-snap * (14 + i * 8)} 200 190)`}>
+              <rect x={70 + i * 96} y={156} width={96} height={72} rx={34} fill="none" stroke={INK} strokeWidth={15} />
             </g>
           ))}
           {[0, 1, 2].map((i) => (
-            <g key={`r${i}`} transform={`translate(${snap * (30 + i * 26)}, ${-snap * (10 + i * 12)}) rotate(${snap * (8 + i * 5)} 420 160)`}>
-              <rect x={330 + i * 78} y={130} width={78} height={60} rx={28} fill="none" stroke={INK} strokeWidth={12} />
+            <g key={`r${i}`} transform={`translate(${snap * (60 + i * 50)}, ${-snap * (22 + i * 22)}) rotate(${snap * (14 + i * 8)} 580 190)`}>
+              <rect x={410 + i * 96} y={156} width={96} height={72} rx={34} fill="none" stroke={INK} strokeWidth={15} />
             </g>
           ))}
           {snap > 0.05 && <>
-            <line x1={300} y1={110} x2={330} y2={80} stroke={RED} strokeWidth={9} strokeLinecap="round" />
-            <line x1={310} y1={210} x2={344} y2={238} stroke={RED} strokeWidth={9} strokeLinecap="round" />
-            <line x1={316} y1={150} x2={352} y2={150} stroke={RED} strokeWidth={9} strokeLinecap="round" />
+            <line x1={368} y1={128} x2={404} y2={86} stroke={RED} strokeWidth={12} strokeLinecap="round" />
+            <line x1={380} y1={252} x2={424} y2={290} stroke={RED} strokeWidth={12} strokeLinecap="round" />
+            <line x1={374} y1={190} x2={424} y2={190} stroke={RED} strokeWidth={12} strokeLinecap="round" />
           </>}
         </svg>
       </div>
-      {/* yasal doküman + onay */}
-      <Card x={270} y={1130} w={390} h={165} rel={rel} delay={18} rot={1.4}>
-        <div style={{ padding: '26px 34px', fontFamily: DISP, fontWeight: 800, fontSize: 42, color: INK, display: 'flex', alignItems: 'center', gap: 22 }}>
-          <svg width={64} height={64} viewBox="0 0 24 24"><circle cx={12} cy={12} r={11} fill={GRN} /><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#FFF" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <Card x={300} y={1060} w={480} h={170} rel={rel} delay={14} rot={1.6}>
+        <div style={{ padding: '30px 40px', fontFamily: DISP, fontWeight: 800, fontSize: 48, color: INK, display: 'flex', alignItems: 'center', gap: 26 }}>
+          <svg width={72} height={72} viewBox="0 0 24 24"><circle cx={12} cy={12} r={11} fill={GRN} /><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#FFF" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" /></svg>
           mecburi değil
         </div>
       </Card>
+      <Chip x={130} y={1270} text="yasal hak" rel={rel - 20} rot={-1.4} />
+      <Chip x={520} y={1270} text="zincir koptu" rel={rel - 26} red rot={1.6} />
     </>
   );
 };
 
-// ——— S3: banka camı + "mecburi" balonu + kırmızı X ———
+// ——— S3: gişe camı + "mecburi" balonu + sert kırmızı X ———
 const S3: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
-  const stamp = spring({ frame: rel - Math.round((E.xstamp - S[2]) * FPS), fps: FPS, config: { damping: 11 }, durationInFrames: 18 });
+  const stamp = spring({ frame: rel - Math.round((E.xstamp - S[2]) * FPS), fps: FPS, config: { damping: 9, mass: 0.8 }, durationInFrames: 16 });
   return (
     <>
       <Kicker text="BANKA NE DERSE DESİN" rel={rel} />
-      <Head lines={[<><span>Banka sana </span><Mark>mecburi</Mark></>, <>gösterse de</>]} rel={rel} y={300} size={76} />
-      <Card x={110} y={560} w={660} h={560} rel={rel} rot={1}>
-        <svg width={648} height={548} viewBox="0 0 648 548">
-          {/* banka gişe camı */}
-          <rect x={60} y={300} width={530} height={210} rx={16} fill={BG} stroke={INK} strokeWidth={9} />
-          <rect x={60} y={300} width={530} height={44} rx={16} fill={INK} />
-          <circle cx={100} cy={322} r={8} fill={YEL} /><circle cx={130} cy={322} r={8} fill={RED} />
-          {[0, 1, 2, 3, 4, 5].map((i) => <line key={i} x1={100 + i * 86} y1={380} x2={100 + i * 86} y2={470} stroke={INK} strokeWidth={5} opacity={0.25} />)}
+      <Head
+        lines={[<><span>Banka sana </span><Mark rel={rel - 3}>mecburi</Mark></>, <>gösterse de</>]}
+        rel={rel} size={70} y={185}
+      />
+      <Card x={90} y={470} w={900} h={640} rel={rel} rot={1} float={3}>
+        <svg width={886} height={626} viewBox="0 0 886 626">
+          {/* gişe camı */}
+          <rect x={70} y={330} width={746} height={250} rx={18} fill={BG} stroke={INK} strokeWidth={11} />
+          <rect x={70} y={330} width={746} height={52} rx={18} fill={INK} />
+          <circle cx={116} cy={356} r={10} fill={YEL} /><circle cx={152} cy={356} r={10} fill={RED} />
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => <line key={i} x1={140 + i * 100} y1={420} x2={140 + i * 100} y2={545} stroke={INK} strokeWidth={6} opacity={0.22} />)}
           {/* konuşma balonu */}
-          <g transform="translate(120, 60)">
-            <rect x={0} y={0} width={330} height={140} rx={28} fill={PAPER} stroke={INK} strokeWidth={8} />
-            <path d="M80 138 l14 44 34 -44" fill={PAPER} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
-            <text x={165} y={92} textAnchor="middle" fontFamily={DISP} fontWeight={800} fontSize={58} fill={INK}>MECBURİ</text>
+          <g transform="translate(180, 70)">
+            <rect x={0} y={0} width={420} height={170} rx={34} fill={PAPER} stroke={INK} strokeWidth={10} />
+            <path d="M100 168 l16 54 42 -54" fill={PAPER} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+            <text x={210} y={112} textAnchor="middle" fontFamily={DISP} fontWeight={800} fontSize={72} fill={INK}>MECBURİ</text>
           </g>
-          {/* kırmızı X damgası */}
-          <g transform={`translate(300, 40) rotate(${-14 + stamp * 6}) scale(${0.6 + stamp * 0.5})`} opacity={stamp > 0.02 ? 1 : 0}>
-            <line x1={0} y1={0} x2={150} y2={150} stroke={RED} strokeWidth={26} strokeLinecap="round" />
-            <line x1={150} y1={0} x2={0} y2={150} stroke={RED} strokeWidth={26} strokeLinecap="round" />
+          {/* kırmızı X — sert iniş */}
+          <g transform={`translate(430, 40) rotate(${-18 + stamp * 10}) scale(${0.4 + stamp * 0.7})`} opacity={stamp > 0.02 ? 1 : 0}>
+            <line x1={0} y1={0} x2={190} y2={190} stroke={RED} strokeWidth={34} strokeLinecap="round" />
+            <line x1={190} y1={0} x2={0} y2={190} stroke={RED} strokeWidth={34} strokeLinecap="round" />
           </g>
         </svg>
       </Card>
-      <Dashes x={120} y={1180} rel={rel - 10} />
+      <Chip x={130} y={1250} text="göstermelik" rel={rel - 12} rot={-1.5} />
+      <Chip x={540} y={1250} text="gerçek değil" rel={rel - 18} red rot={1.3} />
+      <Dashes x={100} y={1150} rel={rel - 8} />
     </>
   );
 };
 
-// ——— S4: 3 adım (numaralı çipler + mini çizimler) ———
+// ——— S4: 3 adım kartı ———
 const S4: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
-  const strike = interpolate(rel, [Math.round((E.strike - S[3]) * FPS), Math.round((E.strike - S[3]) * FPS) + 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE });
-  const iptal = spring({ frame: rel - Math.round((E.iptal - S[3]) * FPS), fps: FPS, config: { damping: 11 }, durationInFrames: 16 });
-  const rows: { d: number; num: string; c: string; label: string; sub: string }[] = [
+  const strike = interpolate(rel, [Math.round((E.strike - S[3]) * FPS), Math.round((E.strike - S[3]) * FPS) + 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE });
+  const iptal = spring({ frame: rel - Math.round((E.iptal - S[3]) * FPS), fps: FPS, config: { damping: 9 }, durationInFrames: 16 });
+  const rows = [
     { d: 0, num: '1', c: RED, label: 'Krediyi al', sub: 'her şey yasal' },
     { d: Math.round((E.adim2 - S[3]) * FPS), num: '2', c: BLU, label: 'Şubeye gitme', sub: 'internet yeter' },
     { d: Math.round((E.adim3 - S[3]) * FPS), num: '3', c: GRN, label: 'Poliçeyi iptal et', sub: 'dilekçe yeterli' },
@@ -258,168 +308,171 @@ const S4: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   return (
     <>
       <Kicker text="3 ADIM" rel={rel} />
-      <Head lines={[<>Krediyi aldıktan sonra</>]} rel={rel} y={280} />
-      <div style={{ position: 'absolute', left: 76, top: 470, width: 740 }}>
+      <Head lines={[<>Krediyi aldıktan sonra</>]} rel={rel} size={68} y={185} />
+      <div style={{ position: 'absolute', left: 70, top: 330, width: 940 }}>
         {rows.map((r, i) => {
-          const p = p01((rel - r.d) / 14);
+          const p = p01((rel - r.d) / 10);
           return (
             <div key={i} style={{
-              display: 'flex', alignItems: 'center', gap: 28, marginBottom: 34,
-              background: PAPER, border: `6px solid ${INK}`, borderRadius: 22, padding: '22px 28px',
-              boxShadow: '0 12px 28px rgba(20,20,20,0.10)', opacity: p,
-              transform: `translateX(${(1 - p) * -30}px) rotate(${i % 2 ? 0.8 : -0.8}deg)`, width: 716,
+              display: 'flex', alignItems: 'center', gap: 30, marginBottom: 30,
+              background: PAPER, border: `7px solid ${INK}`, borderRadius: 26, padding: '26px 32px',
+              boxShadow: '0 18px 36px rgba(20,20,20,0.13)', opacity: p, width: 890,
+              transform: `translateX(${(1 - p) * -70}px) rotate(${i % 2 ? 0.8 : -0.8}deg)`,
             }}>
               <div style={{
-                width: 78, height: 78, borderRadius: 18, background: r.c, color: '#FFF',
+                width: 92, height: 92, borderRadius: 22, background: r.c, color: '#FFF',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontFamily: DISP, fontWeight: 800, fontSize: 46, border: `5px solid ${INK}`, flexShrink: 0,
+                fontFamily: DISP, fontWeight: 800, fontSize: 54, border: `6px solid ${INK}`, flexShrink: 0,
+                transform: `rotate(${i % 2 ? 3 : -3}deg)`,
               }}>{r.num}</div>
-              {/* mini çizim */}
-              <svg width={110} height={90} viewBox="0 0 110 90" style={{ flexShrink: 0 }}>
-                {i === 0 && <><rect x={10} y={14} width={80} height={58} rx={10} fill={YEL} stroke={INK} strokeWidth={6} /><circle cx={50} cy={43} r={16} fill={INK} /><text x={50} y={51} textAnchor="middle" fontFamily={DISP} fontWeight={800} fontSize={22} fill={YEL}>₺</text></>}
-                {i === 1 && <><rect x={22} y={22} width={66} height={54} rx={8} fill={BG} stroke={INK} strokeWidth={6} /><rect x={14} y={12} width={82} height={16} rx={6} fill={INK} /><line x1={12} y1={80} x2={98} y2={12} stroke={RED} strokeWidth={9} strokeLinecap="round" /></>}
-                {i === 2 && <><rect x={18} y={12} width={70} height={66} rx={8} fill={PAPER} stroke={INK} strokeWidth={6} /><line x1={30} y1={32} x2={76} y2={32} stroke={INK} strokeWidth={6} strokeLinecap="round" /><line x1={30} y1={50} x2={64} y2={50} stroke={INK} strokeWidth={6} strokeLinecap="round" /><line x1={22} y1={74} x2={84} y2={16} stroke={RED} strokeWidth={9} strokeLinecap="round" /></>}
+              <svg width={130} height={100} viewBox="0 0 130 100" style={{ flexShrink: 0 }}>
+                {i === 0 && <><rect x={10} y={14} width={100} height={70} rx={12} fill={YEL} stroke={INK} strokeWidth={7} /><circle cx={60} cy={49} r={20} fill={INK} /><text x={60} y={59} textAnchor="middle" fontFamily={DISP} fontWeight={800} fontSize={26} fill={YEL}>₺</text></>}
+                {i === 1 && <><rect x={26} y={26} width={78} height={62} rx={9} fill={BG} stroke={INK} strokeWidth={7} /><rect x={16} y={14} width={98} height={18} rx={7} fill={INK} /><line x1={12} y1={92} x2={116} y2={12} stroke={RED} strokeWidth={11} strokeLinecap="round" /></>}
+                {i === 2 && <><rect x={22} y={12} width={84} height={76} rx={9} fill={PAPER} stroke={INK} strokeWidth={7} /><line x1={38} y1={36} x2={90} y2={36} stroke={INK} strokeWidth={7} strokeLinecap="round" /><line x1={38} y1={58} x2={76} y2={58} stroke={INK} strokeWidth={7} strokeLinecap="round" /><line x1={26} y1={84} x2={102} y2={16} stroke={RED} strokeWidth={11} strokeLinecap="round" /></>}
               </svg>
               <div style={{ flex: 1, position: 'relative' }}>
-                <div style={{ fontFamily: DISP, fontWeight: 800, fontSize: 46, color: INK, position: 'relative', width: 'fit-content' }}>
+                <div style={{ fontFamily: DISP, fontWeight: 800, fontSize: 52, color: INK, position: 'relative', width: 'fit-content' }}>
                   {r.label}
-                  {i === 1 && <div style={{ position: 'absolute', left: 0, top: '52%', height: 8, background: RED, borderRadius: 4, width: strike * 330 }} />}
+                  {i === 1 && <div style={{ position: 'absolute', left: 0, top: '52%', height: 10, background: RED, borderRadius: 5, width: strike * 380 }} />}
                 </div>
-                <div style={{ fontFamily: DISP, fontWeight: 600, fontSize: 32, color: '#8A857A', marginTop: 4 }}>{r.sub}</div>
+                <div style={{ fontFamily: DISP, fontWeight: 600, fontSize: 34, color: '#8A857A', marginTop: 4 }}>{r.sub}</div>
               </div>
             </div>
           );
         })}
       </div>
-      {/* iptal damgası */}
       <div style={{
-        position: 'absolute', left: 540, top: 1120, transform: `rotate(-12deg) scale(${0.6 + iptal * 0.5})`, opacity: iptal > 0.02 ? 1 : 0,
+        position: 'absolute', left: 620, top: 1150,
+        transform: `rotate(-12deg) scale(${0.4 + iptal * 0.7})`, opacity: iptal > 0.02 ? 1 : 0,
       }}>
         <div style={{
-          fontFamily: DISP, fontWeight: 800, fontSize: 54, color: RED, border: `8px solid ${RED}`,
-          borderRadius: 18, padding: '12px 30px', background: PAPER,
+          fontFamily: DISP, fontWeight: 800, fontSize: 60, color: RED, border: `9px solid ${RED}`,
+          borderRadius: 20, padding: '14px 34px', background: PAPER, boxShadow: '0 14px 28px rgba(232,68,46,0.3)',
         }}>İPTAL ✓</div>
       </div>
+      <Chip x={130} y={1280} text="şubeye gitme" rel={rel - 22} rot={-1.4} />
+      <Chip x={560} y={1280} text="dilekçe yeter" rel={rel - 28} red rot={1.5} />
     </>
   );
 };
 
-// ——— S5: cüzdana akan paralar ———
+// ——— S5: cüzdana uçan paralar ———
 const S5: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   const coin = (i: number) => {
-    const p = ((frame * 0.016 + i / 7) % 1);
-    const x = 140 + p * 420;
-    const y = 1230 - Math.sin(p * Math.PI) * 230 + p * -70;
+    const p = ((frame * 0.021 + i / 8) % 1);
+    const x = 120 + p * 520;
+    const y = 1230 - Math.sin(p * Math.PI) * 300 + p * -90;
     return { x, y, p };
   };
   return (
     <>
       <Kicker text="PARAN GERİ GELİR" rel={rel} />
-      <div style={{ position: 'absolute', left: 56, top: 290, width: 768 }}>
+      <div style={{ position: 'absolute', left: 70, top: 190, width: 940 }}>
         <div style={{
-          fontFamily: DISP, fontWeight: 800, fontSize: 88, lineHeight: 1.1, color: INK,
-          opacity: p01(rel / 12), transform: `translateY(${(1 - p01(rel / 12)) * 24}px)`,
+          fontFamily: DISP, fontWeight: 800, fontSize: 84, lineHeight: 1.1, color: INK,
+          opacity: p01(rel / 8), transform: `translateY(${(1 - p01(rel / 8)) * 34}px)`,
         }}>
           <div>paranı</div>
-          <div><Mark>kuruşu kuruşuna</Mark></div>
+          <div><Mark rel={rel - 3}>kuruşu kuruşuna</Mark></div>
         </div>
         <div style={{
-          fontFamily: DISP, fontWeight: 800, fontSize: 100, color: RED, marginTop: 14,
-          opacity: p01((rel - 8) / 12), transform: `scale(${0.92 + p01((rel - 8) / 12) * 0.08})`, transformOrigin: 'left top',
+          fontFamily: DISP, fontWeight: 800, fontSize: 122, color: RED, marginTop: 14,
+          transform: `scale(${0.88 + p01((rel - 6) / 10) * 0.12})`, transformOrigin: 'left top',
+          opacity: p01((rel - 6) / 10), textShadow: '6px 8px 0 rgba(232,68,46,0.18)',
         }}>GERİ ALIRSIN.</div>
       </div>
-      {/* uçan paralar (kesikli yol) */}
       <svg style={{ position: 'absolute', left: 0, top: 0 }} width={1080} height={1920}>
-        <path d="M170 1240 Q 340 960 560 1120" fill="none" stroke="#C9C4B8" strokeWidth={8} strokeDasharray="16 14" />
+        <path d="M160 1240 Q 380 900 640 1100" fill="none" stroke="#CFCAC0" strokeWidth={10} strokeDasharray="18 16" />
       </svg>
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => {
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
         const c = coin(i);
         return (
-          <div key={i} style={{
-            position: 'absolute', left: c.x, top: c.y, opacity: rel > 4 ? 1 : 0,
-            transform: `rotate(${c.p * 220}deg)`,
-          }}>
-            <svg width={92} height={92} viewBox="0 0 92 92">
-              <circle cx={46} cy={46} r={40} fill={YEL} stroke={INK} strokeWidth={7} />
-              <text x={46} y={62} textAnchor="middle" fontFamily={DISP} fontWeight={800} fontSize={46} fill={INK}>₺</text>
+          <div key={i} style={{ position: 'absolute', left: c.x, top: c.y, opacity: rel > 3 ? 1 : 0, transform: `rotate(${c.p * 300}deg)` }}>
+            <svg width={104} height={104} viewBox="0 0 104 104">
+              <circle cx={52} cy={52} r={46} fill={YEL} stroke={INK} strokeWidth={8} />
+              <text x={52} y={70} textAnchor="middle" fontFamily={DISP} fontWeight={800} fontSize={52} fill={INK}>₺</text>
             </svg>
           </div>
         );
       })}
-      {/* cüzdan */}
-      <div style={{ position: 'absolute', left: 470, top: 1020 }}>
-        <svg width={320} height={240} viewBox="0 0 320 240">
-          <rect x={30} y={60} width={260} height={160} rx={24} fill={RED} stroke={INK} strokeWidth={9} />
-          <path d="M30 90 h260" stroke={INK} strokeWidth={8} />
-          <rect x={200} y={120} width={110} height={64} rx={16} fill={PAPER} stroke={INK} strokeWidth={8} />
-          <circle cx={252} cy={152} r={12} fill={INK} />
-          <path d="M60 60 a70 40 0 0 1 200 0" fill="none" stroke={INK} strokeWidth={9} />
+      <div style={{ position: 'absolute', left: 540, top: 1010 }}>
+        <svg width={380} height={280} viewBox="0 0 380 280">
+          <rect x={34} y={70} width={312} height={190} rx={28} fill={RED} stroke={INK} strokeWidth={11} />
+          <path d="M34 104 h312" stroke={INK} strokeWidth={10} />
+          <rect x={238} y={140} width={130} height={76} rx={18} fill={PAPER} stroke={INK} strokeWidth={10} />
+          <circle cx={300} cy={178} r={14} fill={INK} />
+          <path d="M72 70 a82 46 0 0 1 236 0" fill="none" stroke={INK} strokeWidth={11} />
         </svg>
       </div>
-      <Dashes x={120} y={860} rot={-24} rel={rel - 8} />
+      <Chip x={130} y={1330} text="kuruşu kuruşuna" rel={rel - 10} rot={-1.5} />
+      <Chip x={620} y={1330} text="geri" rel={rel - 16} red rot={1.4} />
+      <Dashes x={110} y={930} rot={-26} rel={rel - 6} />
     </>
   );
 };
 
-// ——— S6: CTA — yoruma SİGORTA yaz → rehber uçar ———
+// ——— S6: CTA ——
 const S6: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
-  const typed = Math.max(0, Math.min(7, Math.round(interpolate(frame, [Math.round(E.yaz * FPS), Math.round(E.yaz * FPS) + 18], [0, 7], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }))));
-  const send = spring({ frame: frame - Math.round(E.gonder * FPS), fps: FPS, config: { damping: 12 }, durationInFrames: 18 });
-  const fly = spring({ frame: frame - Math.round(E.ucur * FPS), fps: FPS, config: { damping: 15 }, durationInFrames: 26 });
+  const typed = Math.max(0, Math.min(7, Math.round(interpolate(frame, [Math.round(E.yaz * FPS), Math.round(E.yaz * FPS) + 16], [0, 7], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }))));
+  const send = spring({ frame: frame - Math.round(E.gonder * FPS), fps: FPS, config: { damping: 9 }, durationInFrames: 18 });
+  const fly = spring({ frame: frame - Math.round(E.ucur * FPS), fps: FPS, config: { damping: 14 }, durationInFrames: 28 });
   return (
     <>
       <Kicker text="SON ADIM" rel={rel} />
-      <div style={{ position: 'absolute', left: 56, top: 300, width: 790 }}>
+      <div style={{ position: 'absolute', left: 70, top: 185, width: 940 }}>
         <div style={{
-          fontFamily: DISP, fontWeight: 800, fontSize: 104, lineHeight: 1.08, color: INK,
-          opacity: p01(rel / 12), transform: `translateY(${(1 - p01(rel / 12)) * 24}px)`,
+          fontFamily: DISP, fontWeight: 800, fontSize: 92, lineHeight: 1.08, color: INK,
+          opacity: p01(rel / 8), transform: `translateY(${(1 - p01(rel / 8)) * 34}px)`,
         }}>Yorumlara</div>
-        {/* yorum kutusu */}
         <div style={{
-          marginTop: 30, background: PAPER, border: `6px solid ${INK}`, borderRadius: 22,
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '24px 30px',
-          width: 700, boxShadow: '0 14px 30px rgba(20,20,20,0.12)',
-          opacity: p01((rel - 6) / 12), transform: `translateY(${(1 - p01((rel - 6) / 12)) * 22}px) rotate(-0.8deg)`,
+          marginTop: 26, background: PAPER, border: `7px solid ${INK}`, borderRadius: 26,
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '26px 34px',
+          width: 880, boxShadow: '0 20px 42px rgba(20,20,20,0.15)',
+          opacity: p01((rel - 5) / 10), transform: `translateY(${(1 - p01((rel - 5) / 10)) * 30}px) rotate(-0.8deg)`,
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-            <svg width={84} height={84} viewBox="0 0 24 24"><circle cx={12} cy={12} r={11} fill={BG} stroke={INK} strokeWidth={1.6} /><circle cx={12} cy={9.6} r={3.4} fill="none" stroke={INK} strokeWidth={1.5} /><path d="M5.6 19 q6.4 -6 12.8 0" fill="none" stroke={INK} strokeWidth={1.5} strokeLinecap="round" /></svg>
-            <div style={{ fontFamily: DISP, fontWeight: 800, fontSize: 72, color: RED, letterSpacing: 1, minWidth: 330 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 26 }}>
+            <svg width={92} height={92} viewBox="0 0 24 24"><circle cx={12} cy={12} r={11} fill={BG} stroke={INK} strokeWidth={1.6} /><circle cx={12} cy={9.6} r={3.4} fill="none" stroke={INK} strokeWidth={1.5} /><path d="M5.6 19 q6.4 -6 12.8 0" fill="none" stroke={INK} strokeWidth={1.5} strokeLinecap="round" /></svg>
+            <div style={{ fontFamily: DISP, fontWeight: 800, fontSize: 84, color: RED, letterSpacing: 1, minWidth: 380 }}>
               {'SİGORTA'.slice(0, typed)}<span style={{ opacity: typed < 7 && frame % 16 < 8 ? 1 : 0, color: INK }}>|</span>
             </div>
           </div>
           <div style={{
-            width: 96, height: 96, borderRadius: '50%', background: RED, border: `5px solid ${INK}`,
+            width: 110, height: 110, borderRadius: '50%', background: RED, border: `6px solid ${INK}`,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            transform: `scale(${0.5 + send * 0.5})`,
+            transform: `scale(${0.4 + send * 0.7})`, boxShadow: '0 12px 24px rgba(232,68,46,0.4)',
           }}>
-            <svg width={44} height={44} viewBox="0 0 24 24" fill="none" stroke="#FFF" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round"><path d="M22 2 11 13" /><path d="M22 2 15 22 11 13 2 9 22 2z" /></svg>
+            <svg width={52} height={52} viewBox="0 0 24 24" fill="none" stroke="#FFF" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round"><path d="M22 2 11 13" /><path d="M22 2 15 22 11 13 2 9 22 2z" /></svg>
           </div>
         </div>
       </div>
-      {/* uçan rehber kitapçığı */}
+      {/* uçan rehber — büyük rota */}
       <div style={{
-        position: 'absolute', left: 560, top: 800,
-        transform: `translate(${fly * 220}px, ${-fly * 320}px) rotate(${-20 + fly * 12}deg) scale(${0.9 + fly * 0.2})`,
+        position: 'absolute', left: 620, top: 720,
+        transform: `translate(${fly * 300}px, ${-fly * 430}px) rotate(${-26 + fly * 16}deg) scale(${0.85 + fly * 0.3})`,
         opacity: fly > 0 && fly < 0.995 ? 1 : 0,
       }}>
-        <svg width={260} height={320} viewBox="0 0 260 320">
-          <rect x={16} y={16} width={228} height={288} rx={18} fill={PAPER} stroke={INK} strokeWidth={9} />
-          <rect x={16} y={16} width={228} height={92} rx={18} fill={RED} />
-          <rect x={16} y={78} width={228} height={30} fill={RED} />
-          <text x={130} y={80} textAnchor="middle" fontFamily={DISP} fontWeight={800} fontSize={44} fill="#FFF">REHBER</text>
-          {[0, 1, 2, 3].map((i) => <line key={i} x1={50} y1={150 + i * 44} x2={210} y2={150 + i * 44} stroke={INK} strokeWidth={9} strokeLinecap="round" opacity={0.8} />)}
+        <svg width={310} height={380} viewBox="0 0 310 380">
+          <rect x={18} y={18} width={274} height={344} rx={22} fill={PAPER} stroke={INK} strokeWidth={11} />
+          <rect x={18} y={18} width={274} height={112} rx={22} fill={RED} />
+          <rect x={18} y={92} width={274} height={38} fill={RED} />
+          <text x={155} y={96} textAnchor="middle" fontFamily={DISP} fontWeight={800} fontSize={54} fill="#FFF">REHBER</text>
+          {[0, 1, 2, 3].map((i) => <line key={i} x1={58} y1={182 + i * 52} x2={252} y2={182 + i * 52} stroke={INK} strokeWidth={11} strokeLinecap="round" opacity={0.8} />)}
         </svg>
       </div>
+      <Dashes x={760} y={640} rot={-40} rel={frame / FPS - E.ucur > 0 ? 6 : -9} />
       {/* final pil */}
       <div style={{
-        position: 'absolute', left: 96, top: 1150,
-        transform: `rotate(-1.6deg) scale(${p01((rel - 30) / 14) * 0.2 + 0.8})`, opacity: p01((rel - 30) / 14),
+        position: 'absolute', left: 110, top: 1120,
+        transform: `rotate(-1.6deg) scale(${0.8 + p01((rel - 28) / 10) * 0.2})`, opacity: p01((rel - 28) / 10),
       }}>
         <div style={{
-          fontFamily: DISP, fontWeight: 800, fontSize: 64, color: '#FFF', background: RED,
-          padding: '20px 40px', borderRadius: 20, boxShadow: '0 16px 32px rgba(232,68,46,0.35)',
+          fontFamily: DISP, fontWeight: 800, fontSize: 56, color: '#FFF', background: RED,
+          padding: '22px 40px', borderRadius: 22, boxShadow: '0 20px 40px rgba(232,68,46,0.4)',
+          whiteSpace: 'nowrap',
         }}>YORUMA “SİGORTA” YAZ</div>
       </div>
+      <Chip x={140} y={1300} text="1 tıkla gelir" rel={rel - 34} rot={-1.4} />
+      <Chip x={640} y={1300} text="ücretsiz" rel={rel - 40} red rot={1.5} />
     </>
   );
 };
