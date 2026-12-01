@@ -23,6 +23,7 @@ import { KiraVideo } from "./Video";
 import { MinimalFlat } from "./styles/MinimalFlat";
 import { Whiteboard } from "./styles/Whiteboard";
 import { Infografik } from "./styles/Infografik";
+import { Showreel } from "./styles/Showreel";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -54,6 +55,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="S7-Infografik"
         component={Infografik}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S2-Showreel"
+        component={Showreel}
         durationInFrames={DURATION}
         fps={FPS}
         width={1080}
