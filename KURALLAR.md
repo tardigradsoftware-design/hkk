@@ -17,9 +17,10 @@
 - Örnek prompt'tan **yalnız işe yarayan kuralları al**; kullanıcının dediklerinin dışına çıkma. ("Paraları uçuşacak" ÖRNEKTİ — abartma.)
 - **Ses senkronu birebir** (Whisper word timing); video verisi değiştirilmez, metin uydurulmaz.
 
-## 3. GÖRSEL TARZIMIZ (karar: 2026-12-01 — 3B / 3D görseller)
-- **Görseller 3 boyutlu (3D render) olacak** — flat/2B değil; derinlik, ışık, gölge, gerçekçi malzeme (matte plastik/ahşap/metal).
-- **SVG üretilmeyecek** (karar: vazgeçildi).
+## 3. GÖRSEL TARZIMIZ (karar: 2026-12-01 — öncelik FLAT İLLUSTRATION + açık kaynak SVG)
+- **Öncelik: flat illustration.** (3D kararından vazgeçildi; elle SVG çizimi yerine hazır kütüphane.)
+- **Kaynak: açık kaynak SVG kütüphaneleri** (kullanıcının bulgusu: tabler-icons — zaten v3 ikonlarda kullanılıyor).
+- **Onaylı kütüphaneler:** Tabler (MIT, 6500+ çizgi ikon) · unDraw (MIT, 1000+ flat sahne, renk ayarlı) · ManyPixels (2500+ flat/izometrik) · Phosphor (MIT, duotone/fill) · Iconify (toplayıcı, npm) · useAnimations + LottieFiles generative-icons (MIT, animasyonlu ikonlar — "ampul yanınca" fikri için) · OpenMoji (atıflı).
 - **Nesneler doğal/gerçekçi renklerinde**: bulut beyaz/mavi, para altın, çelik gri, çatı terracotta…
   - "Tek tema rengi uğruna nesneyi boyama" YASAK (bulut kahve olmaz).
 - **Düşük doygunluk, ciddî duruş** — jelibon renk yok.
