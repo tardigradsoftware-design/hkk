@@ -24,6 +24,7 @@ import {
   FaArrowRight,
 } from "react-icons/fa6";
 import { CTA_START, FPS, Group, GROUPS } from "../data";
+import { WordIcon, FlyingMoney, Floaters } from "../icons";
 
 // ===========================================================================
 // CINEMATIC BOARD — beyaz tahta gorunumu + yuksek enerjili sinematik motion
@@ -186,7 +187,7 @@ export const SlamWord: React.FC<{
         fontSize: size,
         lineHeight: 1.12,
         color,
-        margin: "0 16px",
+        margin: "84px 16px 6px",
         opacity: born ? 1 : 0,
         transform: `translate(${tx}px, ${ty}px) scale(${scaleX}, ${scaleY}) rotate(${rot}deg)`,
         willChange: "transform",
@@ -196,6 +197,8 @@ export const SlamWord: React.FC<{
       {accent ? (
         <span style={{ position: "absolute", left: -8, right: -8, bottom: -size * 0.06, height: size * 0.1, background: RED, borderRadius: 12, transform: `scaleX(${prog(t, start + 0.18, 0.3)})`, transformOrigin: "left center" }} />
       ) : null}
+      {/* kelime-basi animasyonlu ikon */}
+      <WordIcon word={text} start={start} idx={idx} size={Math.max(48, Math.min(86, size * 0.52))} />
       {text}
     </span>
   );
@@ -696,6 +699,12 @@ export const CinematicBoard: React.FC = () => {
 
       {/* icerik katmani (kameranin tamami) */}
       <AbsoluteFill style={{ transform: cam.transform, filter: cam.blur > 0.4 ? `blur(${cam.blur}px)` : undefined }}>
+        <Floaters />
+        {/* paralar ucuyor — para anlari */}
+        <FlyingMoney start={GROUPS[5].wordStarts[1]} n={12} seed={2} kind="wings" />
+        <FlyingMoney start={GROUPS[10].wordStarts[1]} n={10} seed={5} kind="coin" />
+        <FlyingMoney start={GROUPS[11].wordStarts[1]} n={10} seed={9} kind="mixed" />
+        <FlyingMoney start={CTA_START + 0.55} n={12} seed={13} kind="mixed" />
         {cur >= 0 && t < CTA_START ? <GroupView group={GROUPS[cur]} idx={cur} /> : null}
         {t >= CTA_START ? <EndCard /> : null}
       </AbsoluteFill>
