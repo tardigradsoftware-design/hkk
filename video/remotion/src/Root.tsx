@@ -44,6 +44,7 @@ import { S17Yuzen } from "./styles/S17-Yuzen";
 import { S18Akis } from "./styles/S18-Akis";
 import { S19Denge } from "./styles/S19-Denge";
 import { S20Kabuk } from "./styles/S20-Kabuk";
+import { S21Sinema } from "./styles/S21-Sinema";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -187,6 +188,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="S20-Kabuk"
         component={S20Kabuk}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S21-Sinema"
+        component={S21Sinema}
         durationInFrames={DURATION}
         fps={FPS}
         width={1080}

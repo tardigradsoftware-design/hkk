@@ -59,6 +59,7 @@
 - **Her videonun kodu kendine özel yazılır** (kopya şablon YOK): her video özgün olacak; proplar/sahne tasarımı videoya göre yeniden çizilir. `kira-props.tsx` bankası + Tabler/Lottie/fontsource vb. TÜM kurulu kütüphaneler kullanılır.
 - **GÜVENLİ BÖLGE (9:16 · 1080×1920) — ZORUNLU**: platform UI'ı için **üst 160 px, alt 380 px, sağ 200 px boş** bırakılır; kritik içerik (başlık, sayaç, CTA) yalnız x∈[56, 824], y∈[160, 1540] kutusunda durur.
 - **Profesyonellik standardı**: boşluk ritmi + hizalama, ekranda 1 sn'den uzun hareketsizlik YOK, kesintisiz ses yoğunluğu, kelime senkronu birebir.
+- **SİNEMATİK GÖRSEL ANLATIM (kalıcı — 2026-12-01):** görsel hikâyeleştірme gerçek film gibi olacak: kelime-ikon eşlemesi DEĞİL — sürekli akan sahneler, kamera hareketi (itme/çekme/geçiş), görsel devamlılık, anlatılan her şeyin ekranda YAŞAMASI (her görsel olay anlatıma bağlı); akt perdeleri korunur.
 
 ## 4. Asset Üretim Hattı (onaylı yöntem)
 1. İhtiyaç duyulan görselleri **tek sayfada en 6'şar asset** üret (temiz 3×2 grid, izole, beyaz zemin).
