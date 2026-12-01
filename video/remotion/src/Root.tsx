@@ -26,6 +26,7 @@ import { Infografik } from "./styles/Infografik";
 import { Showreel } from "./styles/Showreel";
 import { CinematicBoard } from "./styles/CinematicBoard";
 import { Collage } from "./styles/Collage";
+import { FlatVector } from "./styles/FlatVector";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -81,6 +82,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="S9-Collage"
         component={Collage}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S10-FlatVector"
+        component={FlatVector}
         durationInFrames={DURATION}
         fps={FPS}
         width={1080}
