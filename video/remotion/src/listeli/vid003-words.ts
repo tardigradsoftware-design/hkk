@@ -1,0 +1,27 @@
+// VID_003 kelime zamanları — vosk(tr) + xlsx metni hizası. Karaoke = birebir.
+export type WordTime = { w: string; s: number; e: number };
+export const VID003_WORDS: WordTime[] = [
+  { w: 'Bankadan', s: 0.3, e: 0.93 }, { w: 'kredi', s: 0.93, e: 1.29 },
+  { w: 'çekerken', s: 1.29, e: 1.86 }, { w: 'kesilen', s: 1.86, e: 2.37 },
+  { w: 'o', s: 2.37, e: 2.55 }, { w: 'binlerce', s: 2.58, e: 3.18 },
+  { w: 'liralık', s: 3.18, e: 3.54 }, { w: 'hayat', s: 3.54, e: 3.87 },
+  { w: 'sigortası', s: 3.87, e: 4.53 }, { w: 'aslında', s: 4.74, e: 5.19 },
+  { w: 'yasal', s: 5.19, e: 5.61 }, { w: 'olarak', s: 5.61, e: 5.97 },
+  { w: 'zorunlu', s: 5.97, e: 6.39 }, { w: 'değil', s: 6.39, e: 6.75 },
+  { w: 'Banka', s: 7.23, e: 7.55 }, { w: 'sana', s: 7.55, e: 7.8 },
+  { w: 'mecburi', s: 7.8, e: 8.43 }, { w: 'gibi', s: 8.43, e: 8.64 },
+  { w: 'gösterse', s: 8.64, e: 9.18 }, { w: 'de', s: 9.18, e: 9.39 },
+  { w: 'krediyi', s: 9.6, e: 10.02 }, { w: 'aldıktan', s: 10.02, e: 10.59 },
+  { w: 'sonra', s: 10.59, e: 11.04 }, { w: 'şubeye', s: 11.07, e: 11.56 },
+  { w: 'bile', s: 11.67, e: 11.88 }, { w: 'gitmeden', s: 11.91, e: 12.48 },
+  { w: 'poliçeyi', s: 12.54, e: 13.05 }, { w: 'iptal', s: 13.11, e: 13.5 },
+  { w: 'edip', s: 13.5, e: 13.77 }, { w: 'paranı', s: 13.86, e: 14.25 },
+  { w: 'kuruşu', s: 14.28, e: 14.73 }, { w: 'kuruşuna', s: 14.73, e: 15.15 },
+  { w: 'geri', s: 15.18, e: 15.39 }, { w: 'alabilirsin', s: 15.42, e: 15.99 },
+  { w: 'Yorumlara', s: 16.56, e: 17.16 }, { w: 'SİGORTA', s: 17.19, e: 17.79 },
+  { w: 'yaz', s: 17.88, e: 18.15 }, { w: 'kredi', s: 18.36, e: 18.72 },
+  { w: 'hayat', s: 18.72, e: 19.05 }, { w: 'sigortası', s: 19.05, e: 19.56 },
+  { w: 'parasını', s: 19.56, e: 19.98 }, { w: 'geri', s: 20.01, e: 20.31 },
+  { w: 'alma', s: 20.31, e: 20.55 }, { w: 'rehberini', s: 20.55, e: 21.09 },
+  { w: 'hemen', s: 21.12, e: 21.51 }, { w: 'göndereyim', s: 21.51, e: 22.05 },
+];

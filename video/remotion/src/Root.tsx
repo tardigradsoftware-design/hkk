@@ -47,6 +47,7 @@ import { S20Kabuk } from "./styles/S20-Kabuk";
 import { S21Sinema } from "./styles/S21-Sinema";
 import { HukukNotu } from "./hukuk-notu/HukukNotu";
 import { VID002Anim } from "./hukuk-notu/VID002-Anim";
+import { VID003Listeli } from "./listeli/VID003";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -215,6 +216,14 @@ export const RemotionRoot: React.FC = () => {
         id="VID002-Anim"
         component={VID002Anim}
         durationInFrames={700}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="VID003-Listeli"
+        component={VID003Listeli}
+        durationInFrames={690}
         fps={30}
         width={1080}
         height={1920}
