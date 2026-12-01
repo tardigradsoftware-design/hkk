@@ -39,7 +39,7 @@ const Karaoke: React.FC<{ frame: number }> = ({ frame }) => {
   const prev = CHUNKS[cur - 1];
   const c = CHUNKS[cur];
   return (
-    <div style={{ position: 'absolute', left: 40, top: 1470, width: 1000, textAlign: 'center' }}>
+    <div style={{ position: 'absolute', left: 40, top: 1400, width: 1000, textAlign: 'center' }}>
       {prev && (
         <div style={{ fontFamily: DISP, fontWeight: 800, fontSize: 40, color: GRAY, opacity: 0.55, marginBottom: 14 }}>
           {prev.ws.map((w) => w.w).join(' ')}
@@ -151,13 +151,11 @@ const S1: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   const tag = spring({ frame: rel - Math.round((E.fiyat - S[0]) * FPS), fps: FPS, config: { damping: 9, mass: 0.8 }, durationInFrames: 18 });
   return (
     <>
-      <Kicker text="KREDİDEN KESEN" rel={rel} />
-      <Head
-        lines={[<>Bankadan kredi</>, <>çekerken kesilen</>, <><Mark rel={rel - 6}>hayat sigortası</Mark></>]}
-        rel={rel} size={68} y={185}
-      />
-      <Card x={110} y={470} w={860} h={620} rel={rel} rot={-1} float={3}>
-        <svg width={846} height={606} viewBox="0 0 846 606">
+      <Card x={90} y={260} w={900} h={840} rel={rel} rot={-1} float={3}>
+        <svg width={886} height={826} viewBox="0 0 886 826">
+          <rect x={40} y={36} width={470} height={78} rx={16} fill={YEL} />
+          <text x={70} y={90} fontFamily={DISP} fontWeight={800} fontSize={52} fill={INK}>hayat sigortası</text>
+          <g transform="translate(0, 60)">
           {/* banka cephesi — büyük */}
           <rect x={40} y={340} width={330} height={230} rx={14} fill={BG} stroke={INK} strokeWidth={10} />
           <rect x={20} y={302} width={370} height={52} rx={12} fill={INK} />
@@ -182,6 +180,7 @@ const S1: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
             <line x1={40} y1={88} x2={-26} y2={-36} stroke={INK} strokeWidth={14} strokeLinecap="round" />
           </g>
           <line x1={508} y1={50} x2={508} y2={250} stroke={RED} strokeWidth={8} strokeDasharray="16 14" opacity={1 - snip * 0.7} />
+          </g>
           {/* kesik çizgisi kıvılcımları */}
           {snip > 0.3 && <>
             <line x1={508} y1={40} x2={530} y2={10} stroke={RED} strokeWidth={9} strokeLinecap="round" />
@@ -191,17 +190,17 @@ const S1: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
       </Card>
       {/* fiyat etiketi — punch */}
       <div style={{
-        position: 'absolute', left: 610, top: 430,
+        position: 'absolute', left: 580, top: 320,
         transform: `rotate(${2 + (1 - tag) * 18}deg) scale(${0.5 + tag * 0.5})`, opacity: tag > 0.02 ? 1 : 0,
       }}>
         <div style={{
-          fontFamily: DISP, fontWeight: 800, fontSize: 64, color: '#FFF', background: RED,
-          padding: '20px 38px', borderRadius: 20, boxShadow: '0 18px 36px rgba(232,68,46,0.4)',
+          fontFamily: DISP, fontWeight: 800, fontSize: 56, color: '#FFF', background: RED,
+          padding: '18px 34px', borderRadius: 20, boxShadow: '0 18px 36px rgba(232,68,46,0.4)', whiteSpace: 'nowrap',
         }}>BİNLERCE ₺</div>
       </div>
-      <Chip x={120} y={1240} text="kesilen poliçe" rel={rel - 10} rot={-1.6} />
-      <Chip x={520} y={1240} text="haberin bile yok" rel={rel - 16} red rot={1.4} />
-      <Dashes x={90} y={1130} rel={rel - 8} />
+      <Chip x={120} y={1180} text="kesilen hayat sigortası" rel={rel - 10} rot={-1.6} />
+      <Chip x={640} y={1180} text="haberin bile yok" rel={rel - 16} red rot={1.4} />
+      <Dashes x={100} y={1090} rel={rel - 8} />
     </>
   );
 };
@@ -213,22 +212,22 @@ const S2: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   const punch = spring({ frame: rel - 8, fps, config: { damping: 10 }, durationInFrames: 18 });
   return (
     <>
-      <Kicker text="YASAL GERÇEK" rel={rel} />
-      <div style={{ position: 'absolute', left: 70, top: 190, width: 940 }}>
-        <div style={{
-          fontFamily: DISP, fontWeight: 800, fontSize: 88, lineHeight: 1.1, color: INK,
-          opacity: p01(rel / 8), transform: `translateY(${(1 - p01(rel / 8)) * 34}px)`,
-        }}>
-          aslında <Mark rel={rel - 4}>yasal olarak</Mark>
+      <Card x={90} y={260} w={900} h={840} rel={rel} rot={1} float={3}>
+        <div style={{ padding: '70px 60px 0' }}>
+          <div style={{
+            fontFamily: DISP, fontWeight: 800, fontSize: 72, lineHeight: 1.1, color: INK,
+            opacity: p01(rel / 8), transform: `translateY(${(1 - p01(rel / 8)) * 30}px)`,
+          }}>
+            aslında <Mark rel={rel - 4}>yasal olarak</Mark>
+          </div>
+          <div style={{
+            fontFamily: DISP, fontWeight: 800, fontSize: 112, lineHeight: 1.04, color: RED, marginTop: 14,
+            transform: `scale(${0.86 + punch * 0.14})`, transformOrigin: 'left top',
+            opacity: punch > 0.02 ? 1 : 0, textShadow: '6px 8px 0 rgba(232,68,46,0.18)',
+          }}>ZORUNLU DEĞİL.</div>
         </div>
-        <div style={{
-          fontFamily: DISP, fontWeight: 800, fontSize: 128, lineHeight: 1.04, color: RED, marginTop: 12,
-          transform: `scale(${0.86 + punch * 0.14})`, transformOrigin: 'left top',
-          opacity: punch > 0.02 ? 1 : 0, textShadow: '6px 8px 0 rgba(232,68,46,0.18)',
-        }}>ZORUNLU DEĞİL.</div>
-      </div>
-      {/* kopan zincir — sert sekme */}
-      <div style={{ position: 'absolute', left: 150, top: 620 }}>
+      {/* kopan zincir — sert sekme (kart içinde) */}
+      <div style={{ position: 'absolute', left: 60, top: 330 }}>
         <svg width={780} height={380} viewBox="0 0 780 380">
           {[0, 1, 2].map((i) => (
             <g key={i} transform={`translate(${-snap * (60 + i * 50)}, ${-snap * (30 + i * 26)}) rotate(${-snap * (14 + i * 8)} 200 190)`}>
@@ -247,14 +246,15 @@ const S2: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
           </>}
         </svg>
       </div>
-      <Card x={300} y={1060} w={480} h={170} rel={rel} delay={14} rot={1.6}>
-        <div style={{ padding: '30px 40px', fontFamily: DISP, fontWeight: 800, fontSize: 48, color: INK, display: 'flex', alignItems: 'center', gap: 26 }}>
+      </Card>
+      <Card x={300} y={1130} w={480} h={150} rel={rel} delay={14} rot={1.6}>
+        <div style={{ padding: '22px 36px', fontFamily: DISP, fontWeight: 800, fontSize: 44, color: INK, display: 'flex', alignItems: 'center', gap: 22 }}>
           <svg width={72} height={72} viewBox="0 0 24 24"><circle cx={12} cy={12} r={11} fill={GRN} /><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#FFF" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" /></svg>
           mecburi değil
         </div>
       </Card>
-      <Chip x={130} y={1270} text="yasal hak" rel={rel - 20} rot={-1.4} />
-      <Chip x={520} y={1270} text="zincir koptu" rel={rel - 26} red rot={1.6} />
+      <Chip x={130} y={1310} text="yasal hak" rel={rel - 20} rot={-1.4} />
+      <Chip x={520} y={1310} text="zincir koptu" rel={rel - 26} red rot={1.6} />
     </>
   );
 };
@@ -264,13 +264,11 @@ const S3: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   const stamp = spring({ frame: rel - Math.round((E.xstamp - S[2]) * FPS), fps: FPS, config: { damping: 9, mass: 0.8 }, durationInFrames: 16 });
   return (
     <>
-      <Kicker text="BANKA NE DERSE DESİN" rel={rel} />
-      <Head
-        lines={[<><span>Banka sana </span><Mark rel={rel - 3}>mecburi</Mark></>, <>gösterse de</>]}
-        rel={rel} size={70} y={185}
-      />
-      <Card x={90} y={470} w={900} h={640} rel={rel} rot={1} float={3}>
-        <svg width={886} height={626} viewBox="0 0 886 626">
+      <Card x={90} y={260} w={900} h={840} rel={rel} rot={1} float={3}>
+        <svg width={886} height={826} viewBox="0 0 886 826">
+          <rect x={40} y={36} width={620} height={78} rx={16} fill={YEL} />
+          <text x={70} y={90} fontFamily={DISP} fontWeight={800} fontSize={52} fill={INK}>mecburi gibi gösterse</text>
+          <g transform="translate(0, 70)">
           {/* gişe camı */}
           <rect x={70} y={330} width={746} height={250} rx={18} fill={BG} stroke={INK} strokeWidth={11} />
           <rect x={70} y={330} width={746} height={52} rx={18} fill={INK} />
@@ -287,11 +285,12 @@ const S3: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
             <line x1={0} y1={0} x2={190} y2={190} stroke={RED} strokeWidth={34} strokeLinecap="round" />
             <line x1={190} y1={0} x2={0} y2={190} stroke={RED} strokeWidth={34} strokeLinecap="round" />
           </g>
+          </g>
         </svg>
       </Card>
-      <Chip x={130} y={1250} text="göstermelik" rel={rel - 12} rot={-1.5} />
-      <Chip x={540} y={1250} text="gerçek değil" rel={rel - 18} red rot={1.3} />
-      <Dashes x={100} y={1150} rel={rel - 8} />
+      <Chip x={130} y={1180} text="göstermelik" rel={rel - 12} rot={-1.5} />
+      <Chip x={560} y={1180} text="gerçek değil" rel={rel - 18} red rot={1.3} />
+      <Dashes x={100} y={1090} rel={rel - 8} />
     </>
   );
 };
@@ -307,9 +306,7 @@ const S4: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   ];
   return (
     <>
-      <Kicker text="3 ADIM" rel={rel} />
-      <Head lines={[<>Krediyi aldıktan sonra</>]} rel={rel} size={68} y={185} />
-      <div style={{ position: 'absolute', left: 70, top: 330, width: 940 }}>
+      <div style={{ position: 'absolute', left: 70, top: 270, width: 940 }}>
         {rows.map((r, i) => {
           const p = p01((rel - r.d) / 10);
           return (
@@ -342,7 +339,7 @@ const S4: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
         })}
       </div>
       <div style={{
-        position: 'absolute', left: 620, top: 1150,
+        position: 'absolute', left: 620, top: 1090,
         transform: `rotate(-12deg) scale(${0.4 + iptal * 0.7})`, opacity: iptal > 0.02 ? 1 : 0,
       }}>
         <div style={{
@@ -350,8 +347,8 @@ const S4: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
           borderRadius: 20, padding: '14px 34px', background: PAPER, boxShadow: '0 14px 28px rgba(232,68,46,0.3)',
         }}>İPTAL ✓</div>
       </div>
-      <Chip x={130} y={1280} text="şubeye gitme" rel={rel - 22} rot={-1.4} />
-      <Chip x={560} y={1280} text="dilekçe yeter" rel={rel - 28} red rot={1.5} />
+      <Chip x={130} y={1240} text="şubeye gitme" rel={rel - 22} rot={-1.4} />
+      <Chip x={560} y={1240} text="dilekçe yeter" rel={rel - 28} red rot={1.5} />
     </>
   );
 };
@@ -360,30 +357,30 @@ const S4: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
 const S5: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   const coin = (i: number) => {
     const p = ((frame * 0.021 + i / 8) % 1);
-    const x = 120 + p * 520;
-    const y = 1230 - Math.sin(p * Math.PI) * 300 + p * -90;
+    const x = 140 + p * 420;
+    const y = 640 - Math.sin(p * Math.PI) * 230 + p * -70;
     return { x, y, p };
   };
   return (
     <>
-      <Kicker text="PARAN GERİ GELİR" rel={rel} />
-      <div style={{ position: 'absolute', left: 70, top: 190, width: 940 }}>
-        <div style={{
-          fontFamily: DISP, fontWeight: 800, fontSize: 84, lineHeight: 1.1, color: INK,
-          opacity: p01(rel / 8), transform: `translateY(${(1 - p01(rel / 8)) * 34}px)`,
-        }}>
-          <div>paranı</div>
-          <div><Mark rel={rel - 3}>kuruşu kuruşuna</Mark></div>
+      <Card x={90} y={260} w={900} h={840} rel={rel} rot={-1} float={3}>
+        <div style={{ padding: '64px 60px 0' }}>
+          <div style={{
+            fontFamily: DISP, fontWeight: 800, fontSize: 72, lineHeight: 1.1, color: INK,
+            opacity: p01(rel / 8), transform: `translateY(${(1 - p01(rel / 8)) * 30}px)`,
+          }}>
+            <div>paranı</div>
+            <div><Mark rel={rel - 3}>kuruşu kuruşuna</Mark></div>
+          </div>
+          <div style={{
+            fontFamily: DISP, fontWeight: 800, fontSize: 108, color: RED, marginTop: 14,
+            transform: `scale(${0.88 + p01((rel - 6) / 10) * 0.12})`, transformOrigin: 'left top',
+            opacity: p01((rel - 6) / 10), textShadow: '6px 8px 0 rgba(232,68,46,0.18)',
+          }}>GERİ ALIRSIN.</div>
         </div>
-        <div style={{
-          fontFamily: DISP, fontWeight: 800, fontSize: 122, color: RED, marginTop: 14,
-          transform: `scale(${0.88 + p01((rel - 6) / 10) * 0.12})`, transformOrigin: 'left top',
-          opacity: p01((rel - 6) / 10), textShadow: '6px 8px 0 rgba(232,68,46,0.18)',
-        }}>GERİ ALIRSIN.</div>
-      </div>
-      <svg style={{ position: 'absolute', left: 0, top: 0 }} width={1080} height={1920}>
-        <path d="M160 1240 Q 380 900 640 1100" fill="none" stroke="#CFCAC0" strokeWidth={10} strokeDasharray="18 16" />
-      </svg>
+        <svg style={{ position: 'absolute', left: 0, top: 0 }} width={900} height={840}>
+          <path d="M120 700 Q 330 420 560 590" fill="none" stroke="#CFCAC0" strokeWidth={10} strokeDasharray="18 16" />
+        </svg>
       {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
         const c = coin(i);
         return (
@@ -395,7 +392,8 @@ const S5: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
           </div>
         );
       })}
-      <div style={{ position: 'absolute', left: 540, top: 1010 }}>
+      </Card>
+      <div style={{ position: 'absolute', left: 540, top: 830 }}>
         <svg width={380} height={280} viewBox="0 0 380 280">
           <rect x={34} y={70} width={312} height={190} rx={28} fill={RED} stroke={INK} strokeWidth={11} />
           <path d="M34 104 h312" stroke={INK} strokeWidth={10} />
@@ -404,9 +402,9 @@ const S5: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
           <path d="M72 70 a82 46 0 0 1 236 0" fill="none" stroke={INK} strokeWidth={11} />
         </svg>
       </div>
-      <Chip x={130} y={1330} text="kuruşu kuruşuna" rel={rel - 10} rot={-1.5} />
-      <Chip x={620} y={1330} text="geri" rel={rel - 16} red rot={1.4} />
-      <Dashes x={110} y={930} rot={-26} rel={rel - 6} />
+      <Chip x={130} y={1180} text="kuruşu kuruşuna" rel={rel - 10} rot={-1.5} />
+      <Chip x={620} y={1180} text="geri" rel={rel - 16} red rot={1.4} />
+      <Dashes x={110} y={1090} rot={-26} rel={rel - 6} />
     </>
   );
 };
@@ -418,12 +416,7 @@ const S6: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   const fly = spring({ frame: frame - Math.round(E.ucur * FPS), fps: FPS, config: { damping: 14 }, durationInFrames: 28 });
   return (
     <>
-      <Kicker text="SON ADIM" rel={rel} />
-      <div style={{ position: 'absolute', left: 70, top: 185, width: 940 }}>
-        <div style={{
-          fontFamily: DISP, fontWeight: 800, fontSize: 92, lineHeight: 1.08, color: INK,
-          opacity: p01(rel / 8), transform: `translateY(${(1 - p01(rel / 8)) * 34}px)`,
-        }}>Yorumlara</div>
+      <div style={{ position: 'absolute', left: 70, top: 300, width: 940 }}>
         <div style={{
           marginTop: 26, background: PAPER, border: `7px solid ${INK}`, borderRadius: 26,
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '26px 34px',
@@ -447,7 +440,7 @@ const S6: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
       </div>
       {/* uçan rehber — büyük rota */}
       <div style={{
-        position: 'absolute', left: 620, top: 720,
+        position: 'absolute', left: 620, top: 640,
         transform: `translate(${fly * 300}px, ${-fly * 430}px) rotate(${-26 + fly * 16}deg) scale(${0.85 + fly * 0.3})`,
         opacity: fly > 0 && fly < 0.995 ? 1 : 0,
       }}>
@@ -462,7 +455,7 @@ const S6: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
       <Dashes x={760} y={640} rot={-40} rel={frame / FPS - E.ucur > 0 ? 6 : -9} />
       {/* final pil */}
       <div style={{
-        position: 'absolute', left: 110, top: 1120,
+        position: 'absolute', left: 110, top: 1010,
         transform: `rotate(-1.6deg) scale(${0.8 + p01((rel - 28) / 10) * 0.2})`, opacity: p01((rel - 28) / 10),
       }}>
         <div style={{
@@ -471,8 +464,8 @@ const S6: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
           whiteSpace: 'nowrap',
         }}>YORUMA “SİGORTA” YAZ</div>
       </div>
-      <Chip x={140} y={1300} text="1 tıkla gelir" rel={rel - 34} rot={-1.4} />
-      <Chip x={640} y={1300} text="ücretsiz" rel={rel - 40} red rot={1.5} />
+      <Chip x={140} y={1180} text="1 tıkla gelir" rel={rel - 34} rot={-1.4} />
+      <Chip x={640} y={1180} text="ücretsiz" rel={rel - 40} red rot={1.5} />
     </>
   );
 };
