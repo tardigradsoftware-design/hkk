@@ -55,6 +55,7 @@ import { HukukNotu } from "./hukuk-notu/HukukNotu";
 import { VID002Anim } from "./hukuk-notu/VID002-Anim";
 import { VID003Listeli } from "./listeli/VID003";
 import { VID003Stil2 } from "./stil2/VID003S2";
+import { VID003Stil3 } from "./stil3/VID003S3";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -238,6 +239,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="VID003-Stil2"
         component={VID003Stil2}
+        durationInFrames={690}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="VID003-Stil3"
+        component={VID003Stil3}
         durationInFrames={690}
         fps={30}
         width={1080}
