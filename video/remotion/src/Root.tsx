@@ -56,6 +56,7 @@ import { VID002Anim } from "./hukuk-notu/VID002-Anim";
 import { VID003Listeli } from "./listeli/VID003";
 import { VID003Stil2 } from "./stil2/VID003S2";
 import { VID003Stil3 } from "./stil3/VID003S3";
+import { OpusDemo1, OpusDemo2, OpusDemo3 } from "./opus/Demos";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -248,6 +249,30 @@ export const RemotionRoot: React.FC = () => {
         id="VID003-Stil3"
         component={VID003Stil3}
         durationInFrames={690}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Opus-Demo1"
+        component={OpusDemo1}
+        durationInFrames={300}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Opus-Demo2"
+        component={OpusDemo2}
+        durationInFrames={300}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Opus-Demo3"
+        component={OpusDemo3}
+        durationInFrames={300}
         fps={30}
         width={1080}
         height={1920}
