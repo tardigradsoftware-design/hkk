@@ -1,0 +1,8 @@
+# kurulum artiklari (kurulum KURULUM.md'de belgeli)
+tools/
+.claude/
+node_modules/
+video/remotion/out/
+renders/
+*.log
+.env
