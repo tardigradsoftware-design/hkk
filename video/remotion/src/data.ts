@@ -10,7 +10,8 @@ export type GroupStyle =
   | "slam"
   | "num12"
   | "num5"
-  | "coin";
+  | "coin"
+  | "yaz";
 
 export interface GroupDef {
   words: string[];
@@ -25,16 +26,16 @@ interface Segment {
   groups: GroupDef[];
 }
 
+// Whisper segment sinirlariyla hizali (word_timing.json)
 const SEGMENTS: Segment[] = [
   {
-    start: 0.286,
-    end: 11.251,
+    start: 0.0,
+    end: 7.54,
     groups: [
       { words: ["Ev", "sahibin"], style: "normal", icon: "house" },
       {
         words: ["“çevrede", "kiralar", "çok", "arttı”"],
         style: "quote",
-        icon: "chart",
         accent: ["arttı”"],
       },
       { words: ["diyerek", "senden"], style: "normal" },
@@ -53,8 +54,8 @@ const SEGMENTS: Segment[] = [
     ],
   },
   {
-    start: 11.659,
-    end: 15.472,
+    start: 7.68,
+    end: 11.08,
     groups: [
       {
         words: ["Kanundaki", "kesin", "tavan"],
@@ -62,15 +63,12 @@ const SEGMENTS: Segment[] = [
         icon: "gavel",
         accent: ["tavan"],
       },
-      {
-        words: ["12", "aylık", "TÜFE", "ortalamasıdır"],
-        style: "num12",
-      },
+      { words: ["12", "aylık", "TÜFE", "ortalamasıdır"], style: "num12" },
     ],
   },
   {
-    start: 15.969,
-    end: 21.524,
+    start: 11.42,
+    end: 15.26,
     groups: [
       { words: ["5", "yıl", "dolmadan"], style: "num5" },
       {
@@ -79,6 +77,35 @@ const SEGMENTS: Segment[] = [
         icon: "scale",
       },
       { words: ["tek", "kuruş", "çıkamaz."], style: "coin" },
+    ],
+  },
+  {
+    start: 15.58,
+    end: 21.5,
+    groups: [
+      {
+        words: ["Yorumlara", "KİRA", "yaz,"],
+        style: "yaz",
+        accent: ["KİRA"],
+      },
+      {
+        words: ["yasal", "kira", "zammı", "hesaplama"],
+        style: "normal",
+        icon: "calc",
+        accent: ["hesaplama"],
+      },
+      {
+        words: ["ve", "güvenli", "ödeme", "rehberini"],
+        style: "normal",
+        icon: "shield",
+        accent: ["güvenli"],
+      },
+      {
+        words: ["hemen", "göndereyim."],
+        style: "normal",
+        icon: "send",
+        accent: ["göndereyim."],
+      },
     ],
   },
 ];
@@ -130,7 +157,6 @@ function whisperAlign(groups: Group[]): Group[] {
   if (ww.length === 0) return groups;
 
   let wi = 0;
-  let lastEnd = 0;
   for (const g of groups) {
     const starts: number[] = [];
     let gStart: number | null = null;
@@ -151,7 +177,6 @@ function whisperAlign(groups: Group[]): Group[] {
         starts.push(s0);
         if (gStart === null) gStart = s0;
         gEnd = e0 ?? gEnd;
-        lastEnd = Math.max(lastEnd, e0 ?? 0);
       } else {
         // eslesmeyen kelime: yedek tahmin
         starts.push(g.start + starts.length * 0.3);
@@ -170,11 +195,8 @@ export const GROUPS: Group[] = HAS_WHISPER
   : fallbackBuild();
 
 const lastWordEnd = HAS_WHISPER
-  ? Math.max(
-      ...(WT.words as { end: number }[]).map((w) => w.end),
-      0
-    )
+  ? Math.max(...(WT.words as { end: number }[]).map((w) => w.end), 0)
   : 0;
 export const CTA_START = HAS_WHISPER
-  ? Math.min(21.6, Math.max(21.2, lastWordEnd + 0.3))
+  ? Math.min(21.7, Math.max(21.3, lastWordEnd + 0.15))
   : 21.55;

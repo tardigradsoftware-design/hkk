@@ -19,6 +19,8 @@ import {
   FaCommentDots,
   FaPaperPlane,
   FaBolt,
+  FaCalculator,
+  FaShieldHalved,
 } from "react-icons/fa6";
 import { CTA_START, FPS, Group, GROUPS } from "./data";
 
@@ -33,12 +35,16 @@ const ICONS: Record<string, React.ComponentType<{ size?: number; color?: string 
   gavel: FaGavel,
   scale: FaScaleBalanced,
   coin: FaCoins,
+  calc: FaCalculator,
+  shield: FaShieldHalved,
+  send: FaPaperPlane,
+  comment: FaCommentDots,
 };
 
 const TICKER =
   "YASAL ZAM TAVANI = 12 AYLIK TÜFE ORTALAMASI  •  5 YIL KURALI  •  FAZLASINI ÖDEMEK ZORUNDA DEĞİLSİN  •  YORUMLARA KİRA YAZ  •  GÜVENLİ ÖDEME REHBERİ  •  ";
 
-const MARKS: Record<number, string> = { 0: "ZAM?", 1: "TAVAN", 2: "SINIR" };
+const MARKS: Record<number, string> = { 0: "ZAM?", 1: "TAVAN", 2: "SINIR", 3: "KİRA!" };
 
 const HL: React.FC<{ children: React.ReactNode; rotate?: number }> = ({
   children,
@@ -62,7 +68,8 @@ const Word: React.FC<{
   start: number;
   accent?: boolean;
   size?: number;
-}> = ({ text, start, accent, size = 96 }) => {
+  variant?: "yellow";
+}> = ({ text, start, accent, size = 96, variant }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({
@@ -77,7 +84,7 @@ const Word: React.FC<{
         fontFamily: "Anton, sans-serif",
         fontSize: size,
         lineHeight: 1.08,
-        color: accent ? RED : INK,
+        color: variant === "yellow" ? YELLOW : accent ? RED : INK,
         opacity: p,
         transform: `translateY(${(1 - p) * 34}px) scale(${1.3 - 0.3 * p})`,
         margin: "0 10px",
@@ -367,6 +374,32 @@ const RenderGroup: React.FC<{ group: Group; idx: number; dim: boolean }> = ({
     );
   }
 
+  if (group.style === "yaz") {
+    return (
+      <div style={wrap}>
+        <GroupIcon icon="comment" />
+        <div>
+          <Word text="Yorumlara" start={group.wordStarts[0]} size={88} />
+        </div>
+        <div
+          style={{
+            marginTop: 18,
+            background: INK,
+            padding: "10px 54px 26px",
+            transform: `rotate(-2deg) scale(${1.22 - 0.22 * enter})`,
+            opacity: enter,
+            boxShadow: `14px 14px 0 ${YELLOW}`,
+          }}
+        >
+          <Word text="KİRA" start={group.wordStarts[1]} size={230} variant="yellow" />
+        </div>
+        <div style={{ marginTop: 22 }}>
+          <Word text="yaz," start={group.wordStarts[2]} size={96} />
+        </div>
+      </div>
+    );
+  }
+
   // normal
   return (
     <div style={wrap}>
@@ -498,7 +531,7 @@ const Watermark: React.FC<{ idx: number }> = ({ idx }) => (
       userSelect: "none",
     }}
   >
-    {MARKS[Math.min(idx, 2)] ?? ""}
+    {MARKS[Math.min(idx, 3)] ?? ""}
   </div>
 );
 
