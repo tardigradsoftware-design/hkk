@@ -17,8 +17,9 @@
 - Örnek prompt'tan **yalnız işe yarayan kuralları al**; kullanıcının dediklerinin dışına çıkma. ("Paraları uçuşacak" ÖRNEKTİ — abartma.)
 - **Ses senkronu birebir** (Whisper word timing); video verisi değiştirilmez, metin uydurulmaz.
 
-## 3. GÖRSEL TARZIMIZ (karar: 2026-12-01 — flat vektör + doğal renkler)
-- **Flat vektör illüstrasyon**: kontur yok, gradyan yok, iki tonlu düz gölge.
+## 3. GÖRSEL TARZIMIZ (karar: 2026-12-01 — 3B / 3D görseller)
+- **Görseller 3 boyutlu (3D render) olacak** — flat/2B değil; derinlik, ışık, gölge, gerçekçi malzeme (matte plastik/ahşap/metal).
+- **SVG üretilmeyecek** (karar: vazgeçildi).
 - **Nesneler doğal/gerçekçi renklerinde**: bulut beyaz/mavi, para altın, çelik gri, çatı terracotta…
   - "Tek tema rengi uğruna nesneyi boyama" YASAK (bulut kahve olmaz).
 - **Düşük doygunluk, ciddî duruş** — jelibon renk yok.
