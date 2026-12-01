@@ -46,6 +46,14 @@
 - **Karakter:** **Robot Tu** sağ altta: gövde yok, sadece kafa + havada süzülen eller; konuşurken ağzı sese göre açılır-kapanır; her sahnede poz değiştirir.
 - **Ses:** seslendirmeye kesim/boşluk EKLENMEZ; müzik yatağı konuşmanın altında sürekli, hiç susmaz; efekt sesleri konuşmadan **en az 12 dB kısık**.
 
+## 3.7 PREMIUM CINEMATIC BRIEF (güncel ana yön — 2026-12-01)
+- Kullanıcının master brief'i: premium sinematik motion graphics; 8 sahne yönlendirmesi (hook → % → kanun/çekic → 12 takvim → 5 yıl çizelgesi → sınır+kilit → yorum etkileşimi → CTA).
+- Palet: lacivert #10243B · siyah #111318 · beyaz #FFFFFF · sinyal kırmızı #F13D50 · gri #E9EDF2. Kırmızı YALNIZ uyarı/kritik sayı/yasal sınır/CTA.
+- Sinematik kamera itişleri, kontrollü overshoot, yön bulanıklığı, impact geçişleri, çizgi çizim animasyonu, 2.5D parçacık/ışık/shockwave — "kısa impact shake" BRIEF ile geri geldi (yalnız vuruş anlarında).
+- Zemin kuralı geçerli: beyaz/açık zemin ana; lacivert/siyah tipografi ve öğelerde.
+- Ses: whoosh/impact/click/kağıt/riser/UI — SEÇİCİ, anlatıcı her zaman baskın. Uydurma hukuki idari/ sayı YASAK; CTA metni birebir.
+- Görsel çizgi dili korunur (tek çizgi ailesi) + katmanlı 2.5D derinlik.
+
 ## 4. Asset Üretim Hattı (onaylı yöntem)
 1. İhtiyaç duyulan görselleri **tek sayfada en 6'şar asset** üret (temiz 3×2 grid, izole, beyaz zemin).
 2. **2 kopya üret** → kontrol et → doğru olanı/beğenileni seç (gerekirse A/B yan yana karşılaştır).
