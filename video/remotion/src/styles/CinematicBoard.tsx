@@ -10,21 +10,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import {
-  FaHouse,
-  FaChartLine,
-  FaPercent,
-  FaGavel,
-  FaCoins,
-  FaScaleBalanced,
-  FaCommentDots,
-  FaPaperPlane,
-  FaCalculator,
-  FaShieldHalved,
-  FaArrowRight,
-} from "react-icons/fa6";
 import { CTA_START, FPS, Group, GROUPS } from "../data";
-import { WordIcon, FlyingMoney, Floaters } from "../icons";
+import { WordIcon, FlyingMoney, Ico } from "../icons";
 
 // ===========================================================================
 // CINEMATIC BOARD — beyaz tahta gorunumu + yuksek enerjili sinematik motion
@@ -37,17 +24,18 @@ const MARKER = "#1d4e89";
 const RED = "#e63946";
 const PAPER = "#fdfdf7";
 
-const ICONS: Record<string, React.ComponentType<{ size?: number; color?: string }>> = {
-  house: FaHouse,
-  chart: FaChartLine,
-  percent: FaPercent,
-  gavel: FaGavel,
-  scale: FaScaleBalanced,
-  coin: FaCoins,
-  calc: FaCalculator,
-  shield: FaShieldHalved,
-  send: FaPaperPlane,
-  comment: FaCommentDots,
+// sahne ikonlari -> tabler cizgi ikon (tek renk)
+const ICON_NAMES: Record<string, string> = {
+  house: "home-2",
+  chart: "chart-line",
+  percent: "percentage",
+  gavel: "gavel",
+  scale: "scale",
+  coin: "coins",
+  calc: "calculator",
+  shield: "shield-check",
+  send: "send",
+  comment: "message-2",
 };
 
 const EXPO_OUT = Easing.bezier(0.16, 1, 0.3, 1);
@@ -197,8 +185,8 @@ export const SlamWord: React.FC<{
       {accent ? (
         <span style={{ position: "absolute", left: -8, right: -8, bottom: -size * 0.06, height: size * 0.1, background: RED, borderRadius: 12, transform: `scaleX(${prog(t, start + 0.18, 0.3)})`, transformOrigin: "left center" }} />
       ) : null}
-      {/* kelime-basi animasyonlu ikon */}
-      <WordIcon word={text} start={start} idx={idx} size={Math.max(48, Math.min(86, size * 0.52))} />
+      {/* anahtar kelime ikonu (az + vurucu, tek renk cizgi) */}
+      <WordIcon word={text} start={start} idx={idx} size={Math.max(38, Math.min(56, size * 0.34))} wordSize={size} color={accent ? RED : MARKER} />
       {text}
     </span>
   );
@@ -323,8 +311,8 @@ const SpinIcon: React.FC<{ icon?: string; idx: number; start: number }> = ({ ico
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const sp = spring({ frame: frame - Math.round(start * FPS), fps, config: { damping: 12, stiffness: 180, mass: 0.7 } });
-  const C = icon ? ICONS[icon] : null;
-  if (!C) return null;
+  const name = icon ? ICON_NAMES[icon] : null;
+  if (!name) return null;
   return (
     <div
       style={{
@@ -341,7 +329,7 @@ const SpinIcon: React.FC<{ icon?: string; idx: number; start: number }> = ({ ico
         opacity: clamp01(sp * 1.6),
       }}
     >
-      <C size={86} color={MARKER} />
+      <Ico name={name} size={86} color={MARKER} />
     </div>
   );
 };
@@ -496,7 +484,7 @@ const GroupView: React.FC<{ group: Group; idx: number }> = ({ group, idx }) => {
     return (
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
         <div style={{ position: "relative", display: "inline-block", marginBottom: 10 }}>
-          <FaCoins size={170} color={MARKER} />
+          <Ico name="coins" size={170} color={MARKER} />
           <div style={{ position: "absolute", top: -16, left: -28, width: 230, height: 230 }}>
             <div style={{ position: "absolute", top: 96, left: -12, width: 250, height: 10, background: RED, borderRadius: 6, transform: `rotate(42deg) scaleX(${slash})`, transformOrigin: "center" }} />
             <div style={{ position: "absolute", top: 96, left: -12, width: 250, height: 10, background: RED, borderRadius: 6, transform: `rotate(-42deg) scaleX(${slash})`, transformOrigin: "center", transition: "none" }} />
@@ -582,7 +570,7 @@ const EndCard: React.FC = () => {
         yaz
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 22, transform: `rotate(1deg) translateX(${(1 - enter) * 420}px)` }}>
-        <FaArrowRight size={72} color={MARKER} />
+        <Ico name="arrow-right" size={72} color={MARKER} />
         <div
           style={{
             border: `6px solid ${MARKER}`,
@@ -699,12 +687,8 @@ export const CinematicBoard: React.FC = () => {
 
       {/* icerik katmani (kameranin tamami) */}
       <AbsoluteFill style={{ transform: cam.transform, filter: cam.blur > 0.4 ? `blur(${cam.blur}px)` : undefined }}>
-        <Floaters />
-        {/* paralar ucuyor — para anlari */}
-        <FlyingMoney start={GROUPS[5].wordStarts[1]} n={12} seed={2} kind="wings" />
-        <FlyingMoney start={GROUPS[10].wordStarts[1]} n={10} seed={5} kind="coin" />
-        <FlyingMoney start={GROUPS[11].wordStarts[1]} n={10} seed={9} kind="mixed" />
-        <FlyingMoney start={CTA_START + 0.55} n={12} seed={13} kind="mixed" />
+        {/* para: tek an — "tek kurus" sahnesi, sade */}
+        <FlyingMoney start={GROUPS[10].wordStarts[1]} n={7} seed={5} />
         {cur >= 0 && t < CTA_START ? <GroupView group={GROUPS[cur]} idx={cur} /> : null}
         {t >= CTA_START ? <EndCard /> : null}
       </AbsoluteFill>
