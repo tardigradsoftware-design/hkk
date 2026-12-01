@@ -27,6 +27,7 @@ import { Showreel } from "./styles/Showreel";
 import { CinematicBoard } from "./styles/CinematicBoard";
 import { Collage } from "./styles/Collage";
 import { FlatVector } from "./styles/FlatVector";
+import { UndrawV1 } from "./styles/UndrawV1";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -90,6 +91,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="S10-FlatVector"
         component={FlatVector}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S11-Undraw"
+        component={UndrawV1}
         durationInFrames={DURATION}
         fps={FPS}
         width={1080}

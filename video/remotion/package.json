@@ -15,9 +15,14 @@
     "@iconify-json/tabler": "^1.2.48",
     "@iconify-json/twemoji": "^1.2.5",
     "@remotion/cli": "^4.0.0",
+    "@remotion/lottie": "^4.0.548",
+    "@tabler/icons-react": "^3.54.0",
+    "lottie-web": "^5.13.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-icons": "^5.7.0",
+    "react-undraw-illustrations": "^2.0.3",
+    "react-useanimations": "^3.1.1",
     "remotion": "^4.0.0"
   },
   "devDependencies": {
