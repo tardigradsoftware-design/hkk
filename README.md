@@ -1,6 +1,6 @@
 # Remotion Shorts — Açık Devre
 
-The active cut is VID_015 in the original Açık Devre style. See [STIL.md](STIL.md) for visual rules, [MOTION_REFERENCES.md](MOTION_REFERENCES.md) for the Opus Motion Library references and compatibility choice, and [WORKFLOW.md](WORKFLOW.md) for the approval and QC sequence.
+The VID_015 narration is available in three independent art directions so you can choose the one that fits. See [VIDEO_OPTIONS.md](VIDEO_OPTIONS.md) for the concepts, [STIL.md](STIL.md) for the Açık Devre style, [MOTION_REFERENCES.md](MOTION_REFERENCES.md) for motion references, and [WORKFLOW.md](WORKFLOW.md) for approval/QC rules.
 
 ```bash
 npm install
