@@ -29,6 +29,7 @@ import { Collage } from "./styles/Collage";
 import { FlatVector } from "./styles/FlatVector";
 import { UndrawV1 } from "./styles/UndrawV1";
 import { KartRobot } from "./styles/KartRobot";
+import { SadeVektor } from "./styles/SadeVektor";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -108,6 +109,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="S12-KartRobot"
         component={KartRobot}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S13-SadeVektor"
+        component={SadeVektor}
         durationInFrames={DURATION}
         fps={FPS}
         width={1080}

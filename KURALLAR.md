@@ -11,7 +11,7 @@
 ## 2. Görsel / Video Kuralları
 - **Zemin HER ZAMAN beyaz olacak** ("bunu unutma öncelikle") — öncelikli kalıcı kural.
 - **Ekranda 1 saniyeden uzun hareketsizlik olmasın**; yüksek hareket temposu (0.5–1.5 sn'de olay).
-- **Sert darbeler, vurgular, sarsılmalar İSTENİYOR**: shake, partikül, glow, shockwave, motion blur, glitch.
+- **Sarsıntı/zıplama/darbe YOK** (kullanıcı ters kararı: "hiç sarsıntı zıplama felan eklemeden") — yalnız yumuşak, anlam taşıyan hareket.
 - **Testler bitene kadar TÜM videolar en düşük kalitede render**: `--scale 0.5 --crf 30`.
 - **Motion işinde MUTLAKA kurulu skill'leri kullan**; kafadan iş yapma.
 - Örnek prompt'tan **yalnız işe yarayan kuralları al**; kullanıcının dediklerinin dışına çıkma. ("Paraları uçuşacak" ÖRNEKTİ — abartma.)
@@ -28,7 +28,17 @@
   tipografi, anahtar kelime, rakam, buton, grafik, çerçeve.
 - "senaryo" = TTS düz metni (Türkçe konuşma); video stili kelimeye göre görsel/ikon; hukuk teması; çarpıcı hook/CTA.
 
-## 3.5 VİDEO DÜZENİ (kalıcı tasarım sistemi — "Robot Tu düzeni")
+## 3.5 ~~VİDEO DÜZENİ ("Robot Tu düzeni")~~ — İPTAL (2026-12-01)
+
+## 3.6 SADE VEKTÖR DÜZENİ (güncel — 2026-12-01)
+- **İlk videonun sadeliği**: beyaz zemin, büyük kelimeler; kart/robot/damga/altyazı sistemi YOK.
+- **Sarsıntı, zıplama, sert darbe, shake YOK** — sadece yumuşak geçişler.
+- **Yalnız vektörler** ekle; **mümkün olduğunca animasyonlu vektörler** (Lottie) kullan.
+- **Çoğul mantığı**: "12" → 12 vektör, "5 yıl" → 5 vektör, "tek kuruş" → 1 vektör; düzenli yerleşim.
+- **Anlam hareketi**: "paranız bankaya geçer" → paralar bankaya doğru gider; her vektör cümlenin anlamını yapsın.
+- **Her eyleme ses sentezi**: para → metalik para sesi; onay → ding; gönderme → swoosh; yazma → tik; her vektör olayına ses.
+
+
 - **Zemin:** beyaz kâğıt #FFFFFF + çok hafif nokta deseni. **Kartlar:** beyaz, 7px siyah kontur (#0E0E10), 30px köşe; gölge bulanık DEĞİL — 14px sağ alta düz siyah kaydırma.
 - **Renk:** ana vurgu turuncu #FF4D2E — **bir sahnede tek bir şey turuncu**; ikincil etiket sarı #FCC033 (yazısı siyah); gri #8B8E95 yalnız ikincil bilgi.
 - **Yazı:** başlık/etiket **Unbounded 900**, sıkı harf aralığı; kod/dosya adı **JetBrains Mono**; **altyazı ekranın alt-ortasında, iki kelime iki kelime**, konuşulan kelime vurgulu.
