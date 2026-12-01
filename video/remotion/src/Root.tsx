@@ -25,6 +25,7 @@ import { Whiteboard } from "./styles/Whiteboard";
 import { Infografik } from "./styles/Infografik";
 import { Showreel } from "./styles/Showreel";
 import { CinematicBoard } from "./styles/CinematicBoard";
+import { Collage } from "./styles/Collage";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -72,6 +73,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="S8-CinematicBoard"
         component={CinematicBoard}
+        durationInFrames={DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="S9-Collage"
+        component={Collage}
         durationInFrames={DURATION}
         fps={FPS}
         width={1080}
