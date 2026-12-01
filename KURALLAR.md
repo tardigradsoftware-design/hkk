@@ -126,3 +126,6 @@ Klasör `1xA1WWqM73-6uP_JIcl240H_dM-r2ejRo` içindeki 2 video (720×1280, 30fps,
 - **Yazı:** başlık+etiketler **Unbounded 900** (sıkı harf aralığı); kod/dosya adları **JetBrains Mono**; altyazı alt-orta, iki kelime iki kelime, söylenen kelime vurgulu.
 - **Hareket:** kartlar yaylı girer (düz kayma YOK); önemli kelimede **damga gibi düşen sarı etiket + hafif ekran sarsıntısı**; sahne geçişi **içe dalış (zoom+bulanıklık, 7 kare)**; ekranda **2 sn'den uzun hareketsiz şey kalmaz**.
 - Pilot: VID_003 v5 (`src/listeli/VID003.tsx`) bu spec'le yapıldı.
+
+### §11.2 STİL KİMLİĞİ — "DERS NOTU" (öneri; kanalın 1. stili)
+İmza bileşenler (stil = bunların bütünü): beyaz nokta-desenli kâğıt zemin · 7px #141414 kontur / 30px köşe / 14px düz gölge beyaz kartlar · palet: kırmızı #E8442E ana vurgu + sarı #FFD84D etiket/kutu + mavi #2D6BFF/yeşil #22B14C destek · Unbounded 900 + JetBrains Mono · karaoke altyazı (2 kelime gruplar) · damga etiket + hafif ekran sarsıntısı · yaylı giriş · içe dalış geçiş (7 kare) · her sahnede özgün olay-animasyonlu çizgi çizim · Maskot Kalem alt şeritte (jest + ağız senkronu) · CTA'da rehber HEM video HEM PDF. Pilot: VID_003 v8. **İsim önerileri (kullanıcı seçecek):** 1) **DERS NOTU** (favori — kanal markası "Hukuk Notu" ile akraba, kâğıt/okul hissi) · 2) KÂĞIT-KALEM · 3) NOT DEFTERİ. İki ek stil bu isim listesine yan yana yazılacak.
