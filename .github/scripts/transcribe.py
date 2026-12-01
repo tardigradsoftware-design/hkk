@@ -5,7 +5,7 @@ from faster_whisper import WhisperModel
 
 AUDIO = "video/remotion/public/ses.mp3"
 OUT = "video/remotion/src/word_timing.json"
-MODEL = os.environ.get("WHISPER_MODEL", "large-v3")
+MODEL = os.environ.get("WHISPER_MODEL") or "large-v3"
 
 print(f"model: {MODEL} (cpu/int8) - {AUDIO}")
 model = WhisperModel(MODEL, device="cpu", compute_type="int8")
