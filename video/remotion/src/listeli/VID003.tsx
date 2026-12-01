@@ -479,11 +479,17 @@ const S5: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   );
 };
 
-// ——— S6: CTA — tek kırmızı: final pil ———
+// ——— S6: CTA — rehber HEM VİDEO HEM PDF: oynayan video kartı + sayfa çevirmeli PDF ———
 const S6: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
   const typed = Math.max(0, Math.min(7, Math.round(clampI(frame, Math.round(E.yaz * FPS), Math.round(E.yaz * FPS) + 16) * 7)));
   const send = spring({ frame: frame - Math.round(E.gonder * FPS), fps: FPS, config: { damping: 9 }, durationInFrames: 18 });
   const fly = spring({ frame: frame - Math.round(E.ucur * FPS), fps: FPS, config: { damping: 14 }, durationInFrames: 28 });
+  // video efekti: oynayan ilerleme + nabız play + hareketli sahne + sayaç
+  const vProg = (frame % 150) / 150;
+  const playPulse = 1 + Math.sin(frame / 7) * 0.05;
+  const sec = Math.floor(vProg * 23);
+  // PDF animasyonu: çevrilen sayfalar (6 sn döngü)
+  const flipT = (frame % 180) / 180;
   return (
     <Dive rel={rel}>
       <div style={{ position: 'absolute', left: 70, top: 300, width: 940 }}>
@@ -523,23 +529,86 @@ const S6: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
           );
         })}
       </div>
+
+      {/* VİDEO kartı — oynuyor efekti */}
+      <Card x={90} y={480} w={470} h={390} rel={rel} delay={8} rot={-1.4}>
+        <div style={{ position: 'absolute', left: 22, top: 22, width: 412, height: 258, border: `6px solid ${INK}`, borderRadius: 18, overflow: 'hidden', background: PAPER }}>
+          <svg width={400} height={246} viewBox="0 0 400 246" style={{ position: 'absolute', left: 0, top: 0 }}>
+            {/* hareketli sahne: yükselen yol + ilerleyen madeni para */}
+            <path d="M20 210 Q 150 190 210 140 T 380 50" fill="none" stroke={LGRAY} strokeWidth={8} strokeDasharray="14 12"
+              strokeDashoffset={(1 - vProg) * 420} />
+            <g transform={`translate(${20 + vProg * 356}, ${210 - vProg * 148 - Math.sin(vProg * Math.PI) * 18}) rotate(${vProg * 320})`}>
+              <circle r={22} fill={YEL} stroke={INK} strokeWidth={6} />
+              <text y={9} textAnchor="middle" fontFamily={UNB} fontWeight={900} fontSize={22} fill={INK}>₺</text>
+            </g>
+          </svg>
+          {/* oynat düğmesi — nabız */}
+          <div style={{ position: 'absolute', left: '50%', top: '50%', transform: `translate(-50%,-50%) scale(${playPulse})` }}>
+            <svg width={92} height={92} viewBox="0 0 92 92">
+              <circle cx={46} cy={46} r={40} fill={RED} stroke={INK} strokeWidth={7} />
+              <path d="M38 30 L66 46 L38 62 Z" fill="#FFF" stroke="#FFF" strokeWidth={4} strokeLinejoin="round" />
+            </svg>
+          </div>
+          {/* sayaç */}
+          <div style={{ position: 'absolute', right: 12, top: 10, fontFamily: MONO, fontWeight: 700, fontSize: 20, color: '#FFF', background: INK, padding: '4px 12px', borderRadius: 8, letterSpacing: 0 }}>
+            0:{String(sec).padStart(2, '0')} / 0:23
+          </div>
+        </div>
+        {/* video ilerleme çubuğu */}
+        <div style={{ position: 'absolute', left: 22, top: 300, width: 412, height: 18, border: `5px solid ${INK}`, borderRadius: 999, background: PAPER, overflow: 'hidden' }}>
+          <div style={{ width: `${vProg * 100}%`, height: '100%', background: RED, borderRadius: 999 }} />
+        </div>
+        <div style={{ position: 'absolute', left: 22, top: 338, fontFamily: MONO, fontWeight: 700, fontSize: 24, color: GRAY }}>rehber_video.mp4</div>
+        <div style={{ position: 'absolute', right: 20, top: 330, fontFamily: UNB, fontWeight: 900, fontSize: 22, color: INK, background: YEL, border: `4px solid ${INK}`, borderRadius: 10, padding: '4px 14px' }}>VİDEO</div>
+      </Card>
+
+      {/* PDF kartı — çevrilen sayfalar */}
+      <Card x={590} y={480} w={350} h={390} rel={rel} delay={16} rot={1.6}>
+        <div style={{ position: 'absolute', left: 176, top: 30, width: 132, height: 238, background: PAPER, border: `6px solid ${INK}`, borderRadius: 12 }}>
+          <div style={{ background: YEL, borderBottom: `5px solid ${INK}`, borderRadius: 6, padding: '10px 4px', textAlign: 'center', fontFamily: UNB, fontWeight: 900, fontSize: 22, color: INK, letterSpacing: '-0.02em' }}>REHBER</div>
+          <div style={{ padding: '16px 12px' }}>
+            {[0, 1, 2].map((j) => <div key={j} style={{ height: 7, background: LGRAY, borderRadius: 4, marginBottom: 13, width: `${72 + j * 10}%` }} />)}
+          </div>
+        </div>
+        {[0, 1, 2].map((i) => {
+          const start = 0.12 + i * 0.26;
+          const fp = clampI(flipT, start, start + 0.16);
+          return (
+            <div key={i} style={{
+              position: 'absolute', left: 176, top: 30, width: 132, height: 238,
+              background: PAPER, border: `6px solid ${INK}`, borderRadius: 12,
+              transformOrigin: 'left center', transform: `scaleX(${1 - 2 * fp}) rotate(${i * 0.6}deg)`,
+              zIndex: 5 - i,
+            }}>
+              <div style={{ padding: '18px 12px' }}>
+                {[0, 1, 2].map((j) => <div key={j} style={{ height: 7, background: LGRAY, borderRadius: 4, marginBottom: 13, width: `${70 + ((i + j) % 3) * 12}%` }} />)}
+              </div>
+            </div>
+          );
+        })}
+        <div style={{ position: 'absolute', left: 26, top: 306, fontFamily: MONO, fontWeight: 700, fontSize: 24, color: GRAY }}>rehber.pdf</div>
+        <div style={{ position: 'absolute', right: 22, top: 298, fontFamily: UNB, fontWeight: 900, fontSize: 22, color: INK, background: YEL, border: `4px solid ${INK}`, borderRadius: 10, padding: '4px 14px' }}>PDF</div>
+      </Card>
+
+      {/* yorum alanına uçan rehber kopyası */}
       <div style={{
-        position: 'absolute', left: 620, top: 640,
-        transform: `translate(${fly * 300}px, ${-fly * 430}px) rotate(${-26 + fly * 16}deg) scale(${0.85 + fly * 0.3})`,
+        position: 'absolute', left: 700, top: 520,
+        transform: `translate(${fly * 220}px, ${-fly * 430}px) rotate(${-26 + fly * 16}deg) scale(${0.7 + fly * 0.4})`,
         opacity: fly > 0 && fly < 0.995 ? 1 : 0,
       }}>
-        <svg width={310} height={380} viewBox="0 0 310 380">
-          <rect x={18} y={18} width={274} height={344} rx={22} fill={PAPER} stroke={INK} strokeWidth={11} />
-          <rect x={18} y={18} width={274} height={112} rx={22} fill={YEL} />
-          <rect x={18} y={92} width={274} height={38} fill={YEL} />
-          <text x={155} y={96} textAnchor="middle" fontFamily={UNB} fontWeight={900} fontSize={44} fill={INK} letterSpacing="-1">REHBER</text>
-          {[0, 1, 2, 3].map((i) => <line key={i} x1={58} y1={182 + i * 52} x2={252} y2={182 + i * 52} stroke={GRAY} strokeWidth={11} strokeLinecap="round" opacity={0.8} />)}
+        <svg width={240} height={300} viewBox="0 0 240 300">
+          <rect x={14} y={14} width={212} height={272} rx={18} fill={PAPER} stroke={INK} strokeWidth={9} />
+          <rect x={14} y={14} width={212} height={90} rx={18} fill={YEL} />
+          <rect x={14} y={74} width={212} height={30} fill={YEL} />
+          <text x={120} y={78} textAnchor="middle" fontFamily={UNB} fontWeight={900} fontSize={36} fill={INK} letterSpacing="-1">REHBER</text>
+          {[0, 1, 2, 3].map((i) => <line key={i} x1={44} y1={150 + i * 40} x2={196} y2={150 + i * 40} stroke={GRAY} strokeWidth={9} strokeLinecap="round" opacity={0.8} />)}
         </svg>
       </div>
-      <svg style={{ position: 'absolute', left: 600, top: 380, opacity: fly * (1 - fly) * 4 }} width={520} height={520}>
-        <path d={`M80 480 Q 180 ${480 - fly * 320} 420 40`} fill="none" stroke={INK} strokeWidth={8} strokeDasharray="10 26" strokeLinecap="round" />
+      <svg style={{ position: 'absolute', left: 620, top: 140, opacity: fly * (1 - fly) * 4 }} width={440} height={520}>
+        <path d={`M100 420 Q 230 240 340 20`} fill="none" stroke={INK} strokeWidth={8} strokeDasharray="10 26" strokeLinecap="round" />
       </svg>
-      {/* tek kırmızı: final pil */}
+
+      {/* CTA pil */}
       <div style={{
         position: 'absolute', left: 110, top: 1010,
         transform: `rotate(-1.6deg) scale(${0.8 + p01((rel - 28) / 10) * 0.2}, ${0.8 + p01((rel - 28) / 10) * 0.2 + Math.max(0, 0.06 - Math.abs(rel - 40) * 0.004)})`,
@@ -555,18 +624,20 @@ const S6: React.FC<{ rel: number; frame: number }> = ({ rel, frame }) => {
         const p = clampI(rel, 32 + i * 3, 90 + i * 3);
         return (
           <div key={i} style={{
-            position: 'absolute', left: 120 + i * 105, top: 620 + p * 300,
+            position: 'absolute', left: 120 + i * 105, top: 880 + p * 240,
             opacity: p > 0 && p < 1 ? 0.85 : 0,
             transform: `rotate(${p * 260 + i * 40}deg)`,
           }}>
-            <div style={{ width: 18, height: 18, borderRadius: 5, background: [YEL, INK, GRAY, YEL][i % 4], border: `3px solid ${INK}` }} />
+            <div style={{ width: 18, height: 18, borderRadius: 5, background: [YEL, RED, GRAY, INK][i % 4], border: `3px solid ${INK}` }} />
           </div>
         );
       })}
       <StampLabel text="GÖNDER" x={620} y={330} at={Math.round((E.gonder - S[5]) * FPS)} frame={rel} rot={8} />
-      <FileChip x={140} y={1150} name="rehber.pdf" rel={rel - 30} />
-      <Chip x={140} y={1240} text="1 tıkla gelir" rel={rel - 34} rot={-1.4} />
-      <Chip x={640} y={1240} text="ücretsiz" rel={rel - 40} accent rot={1.5} />
+      <FileChip x={130} y={1150} name="rehber_video.mp4" rel={rel - 32} />
+      <FileChip x={520} y={1150} name="rehber.pdf" rel={rel - 38} />
+      <Chip x={60} y={1250} text="video + pdf" rel={rel - 42} accent rot={-1.4} />
+      <Chip x={380} y={1250} text="1 tıkla gelir" rel={rel - 48} rot={1.2} />
+      <Chip x={720} y={1250} text="ücretsiz" rel={rel - 54} rot={-1.2} />
     </Dive>
   );
 };

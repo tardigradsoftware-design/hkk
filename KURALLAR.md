@@ -117,6 +117,7 @@ Klasör `1xA1WWqM73-6uP_JIcl240H_dM-r2ejRo` içindeki 2 video (720×1280, 30fps,
 - **Palet:** bg #F4F4F2 · ink #141414 · KIRMIZI #E8442E (tek ana vurgu) · sarı #FFD84D (highlight) · rozetlerde mavi/mor/altın/yeşil ikincil.
 - **Hareket:** sticker pop-in (spring + hafif rotasyon), sayaç tick-up, kart fanning, konfeti kıvılcım, maskot bob; kamera genelde sabit; sahne geçişleri hızlı kayma/sert kesme; **sarsıntı/zıplama YOK**.
 - **CTA final:** soru + büyük kırmızı pil ("SADECE SAYIYI YAZ" / "YORUMA STÜDYO") — yoruma yazılacak kelime.
+- **Rehber teslimi (2026-12-02):** CTA sahnesinde rehber **HEM VİDEO HEM PDF** gösterilir — oynayan video kartı (oynat düğmesi nabız + ilerleme çubuğu + sayaç + hareketli sahne) + sayfa çevirmeli PDF animasyonu + yorum alanına uçan rehber kopyası. Video formatı özellikle vurgulanır (insanlar video izlemeyi sever → daha çok yorum).
 - **Motor:** bu sistem `listeli/` motoru olarak kurulacak; her video kendi planıyla (ID, N madde, hero türleri, CTA kelimesi). TTS metni + ses yine `kisa_tts1.xlsx` / `kisa sesler` ID eşleşmesinden; kelime senkronu birebir (vosk).
 
 ### §11.1 Kesin Görsel Spec (2026-12-02, kullanıcı)
