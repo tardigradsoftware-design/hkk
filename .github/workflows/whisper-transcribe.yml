@@ -1,0 +1,57 @@
+name: Whisper word alignment
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: Video ID (for example 015)
+        required: true
+        default: '015'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-whisper.txt
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Cache Whisper model
+        id: model-cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/whisper-model
+          key: whisper-small-ct2-int8-v1
+      - name: Install Whisper CPU runtime
+        run: python -m pip install -r requirements-whisper.txt
+      - name: Fetch model parts
+        if: steps.model-cache.outputs.cache-hit != 'true'
+        run: bash scripts/setup_whisper_model.sh
+      - name: Transcribe and verify against script
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: |
+          python scripts/transcribe_words.py \
+            --audio "public/audio/VID_${VIDEO_ID}_kisa.mp3" \
+            --transcript "public/audio/VID_${VIDEO_ID}_script.txt" \
+            --output "public/audio/VID_${VIDEO_ID}_captions.json"
+      - name: Upload word timings
+        uses: actions/upload-artifact@v4
+        with:
+          name: whisper-VID-${{ inputs.video_id }}
+          path: public/audio/VID_${{ inputs.video_id }}_captions.json
+          if-no-files-found: error
+          retention-days: 14
